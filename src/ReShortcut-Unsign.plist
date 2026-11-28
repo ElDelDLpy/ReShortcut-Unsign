@@ -27,15 +27,15 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>WFCommentActionText</key>
-				<string>ReShortcut-Unsign v0.1.4
+				<string>ReShortcut-Unsign v0.1.10
 Quita la firma a un atajo. Entrada: enlace de iCloud, archivo .shortcut, .json o .plist (hoja de compartir o elegido al ejecutar).
 Si la entrada es un .json o .plist pregunta si generar el .shortcut sin firmar. Salida a elegir: solo .shortcut, solo JSON, solo plist (XML) o todos.
 Enlace de iCloud + solo .shortcut no usa a-Shell; todo lo demás (archivos locales firmados, JSON, plist) sí. unsign.py y el archivo de entrada se guardan solos en ~/Documents de a-Shell en cada ejecución.
-Antes de usar a-Shell pregunta una vez si está instalado (se recuerda en ReShortcutUnsign/ashell.txt) y, si no, abre su página en la App Store. Nunca sobrescribe sin confirmar.
+Antes de usar a-Shell pregunta una vez si está instalado (se recuerda en ReShortcutUnsign/config.txt) y, si no, abre su página en la App Store. Nunca sobrescribe sin confirmar.
 Primera ejecución: pide el idioma (el inglés se descarga y requiere internet).
-Cambio de versión: si la versión instalada es distinta de la guardada en ReShortcutUnsign/version.txt, la configuración se restablece como si el atajo fuera nuevo.
+Cambio de versión: si la versión instalada es distinta de la guardada en ReShortcutUnsign/config.txt, la configuración se restablece como si el atajo fuera nuevo.
 Actualizaciones: al abrir el atajo, y con la frecuencia elegida en ⚙️ Configuración (por defecto cada semana), avisa antes de buscar (🔄 Revisar ahora / ⏩ Omitir) y consulta shortcut/version.json de la rama elegida (por defecto main). Si falla, se vuelve a preguntar la próxima vez.
-Configuración (ReShortcutUnsign/*.txt): frecuencia de actualización, aviso previo, rama, idioma, buscar ahora y restablecer.
+Configuración (ReShortcutUnsign/config.txt): frecuencia de actualización, aviso previo, rama, idioma, buscar ahora y restablecer.
 Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>UUID</key>
 				<string>288E5DC1-AC20-4F28-9DE7-4CB7D7BFFC58</string>
@@ -51,7 +51,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>CustomOutputName</key>
 				<string>Versión valor</string>
 				<key>WFTextActionText</key>
-				<string>0.1.4</string>
+				<string>0.1.10</string>
 			</dict>
 		</dict>
 		<dict>
@@ -91,7 +91,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
   "_code": "es",
   "_name": "Español",
   "menu_output_title": "¿Qué quieres obtener?",
-  "menu_output_shortcut": "Solo .shortcut sin firma",
+  "menu_output_shortcut": ".shortcut (sin firmar)",
   "menu_output_json": "Solo JSON",
   "menu_output_all": "Todos los formatos",
   "menu_output_plist": "Solo plist (XML)",
@@ -131,11 +131,11 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
   "cfg_weekly": "Cada semana",
   "cfg_monthly": "Cada mes",
   "cfg_manual": "Solo manual",
-  "cfg_now": "Buscar actualización ahora",
+  "cfg_now": "Buscar actualizaciones ahora",
   "alert_cfg_saved_title": "Guardado",
-  "alert_cfg_now_message": "Se buscará la próxima vez que abras el atajo.",
-  "menu_check_title": "Buscar actualización",
-  "menu_check_note": "Requiere internet. Si falla, se volverá a preguntar la próxima vez que abras el atajo.",
+  "alert_cfg_now_message": "Se buscarán actualizaciones del atajo y de los idiomas la próxima vez que abras el atajo.",
+  "menu_check_title": "Buscar actualizaciones",
+  "menu_check_note": "Revisa el atajo y los idiomas del repositorio. Requiere internet. Si falla, se volverá a preguntar la próxima vez que abras el atajo.",
   "menu_check_now": "Revisar ahora",
   "cfg_freq": "Frecuencia de actualización",
   "cfg_notice": "Avisar antes de buscar actualizaciones",
@@ -147,7 +147,10 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
   "cfg_branch": "Rama de actualizaciones",
   "cfg_branch_main": "main (estable)",
   "cfg_branch_dev": "dev (pruebas)",
-  "alert_cfg_branch_message": "Las actualizaciones y los idiomas se tomarán de esa rama. Se buscará actualización la próxima vez que abras el atajo."
+  "alert_cfg_branch_message": "Las actualizaciones y los idiomas se tomarán de esa rama. Se buscará actualización la próxima vez que abras el atajo.",
+  "menu_update_branch": "Rama:",
+  "cfg_language": "Idioma",
+  "alert_cfg_language_message": "Vuelve a abrir el atajo para elegir el idioma."
 }</string>
 				<key>UUID</key>
 				<string>864451CD-6A8F-422A-A0E7-6390FAB30027</string>
@@ -287,11 +290,11 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>CustomOutputName</key>
-				<string>Versión guardada</string>
+				<string>Config guardada</string>
 				<key>WFShowFilePicker</key>
 				<false/>
 				<key>WFGetFilePath</key>
-				<string>ReShortcutUnsign/version.txt</string>
+				<string>ReShortcutUnsign/config.txt</string>
 				<key>WFFileErrorIfNotFound</key>
 				<false/>
 				<key>UUID</key>
@@ -318,7 +321,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 					<string>WFTextTokenAttachment</string>
 				</dict>
 				<key>CustomOutputName</key>
-				<string>Versión guardada texto</string>
+				<string>Config guardada texto</string>
 				<key>UUID</key>
 				<string>E488890D-AD91-4347-A599-F22173EE5F6B</string>
 			</dict>
@@ -331,7 +334,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>CustomOutputName</key>
 				<string>Versión sin cambios</string>
 				<key>WFMatchTextPattern</key>
-				<string>\A\s*([^\s|]+)\s*\|\1\s*\Z</string>
+				<string>"version"\s*:\s*"([^"\s|]+)"[^|]*\|\1\s*\Z</string>
 				<key>WFMatchTextCaseSensitive</key>
 				<false/>
 				<key>text</key>
@@ -406,269 +409,15 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 			<string>is.workflow.actions.gettext</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
-				<key>CustomOutputName</key>
-				<string>Idioma reiniciado</string>
-				<key>WFTextActionText</key>
-				<string>pendiente</string>
-				<key>UUID</key>
-				<string>B20CD229-8E9A-49C5-9FE4-7AC543AF10CA</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.save</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>B20CD229-8E9A-49C5-9FE4-7AC543AF10CA</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Idioma reiniciado</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFAskWhereToSave</key>
-				<false/>
-				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/idioma.txt</string>
-				<key>WFSaveFileOverwrite</key>
-				<true/>
-				<key>UUID</key>
-				<string>E2E0A7B0-FD31-449E-97E0-5413D754C340</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Frecuencia reiniciada</string>
-				<key>WFTextActionText</key>
-				<string>semanal</string>
-				<key>UUID</key>
-				<string>45A287A4-10F9-4FCA-BB79-865204B7E35F</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.save</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>45A287A4-10F9-4FCA-BB79-865204B7E35F</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Frecuencia reiniciada</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFAskWhereToSave</key>
-				<false/>
-				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/frecuencia.txt</string>
-				<key>WFSaveFileOverwrite</key>
-				<true/>
-				<key>UUID</key>
-				<string>E466E022-51D6-4015-A43E-AE2062B989BA</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Aviso reiniciado</string>
-				<key>WFTextActionText</key>
-				<string>si</string>
-				<key>UUID</key>
-				<string>F8CF0B46-8C75-430E-B350-95C779E10DBD</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.save</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>F8CF0B46-8C75-430E-B350-95C779E10DBD</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Aviso reiniciado</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFAskWhereToSave</key>
-				<false/>
-				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/aviso.txt</string>
-				<key>WFSaveFileOverwrite</key>
-				<true/>
-				<key>UUID</key>
-				<string>7F9971C3-9C78-4CF5-B89C-2C0E4B667180</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Rama reiniciada</string>
-				<key>WFTextActionText</key>
-				<string>main</string>
-				<key>UUID</key>
-				<string>80309C4D-8686-467D-B30F-CB2330887D74</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.save</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>80309C4D-8686-467D-B30F-CB2330887D74</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Rama reiniciada</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFAskWhereToSave</key>
-				<false/>
-				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/rama.txt</string>
-				<key>WFSaveFileOverwrite</key>
-				<true/>
-				<key>UUID</key>
-				<string>6EDFEEBD-2819-4EAF-B9DD-5B87764F279B</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>a-Shell reiniciado</string>
-				<key>WFTextActionText</key>
-				<string>pendiente</string>
-				<key>UUID</key>
-				<string>06191D98-9227-4ECC-B3D6-E57B116D305B</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.save</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>06191D98-9227-4ECC-B3D6-E57B116D305B</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>a-Shell reiniciado</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFAskWhereToSave</key>
-				<false/>
-				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/ashell.txt</string>
-				<key>WFSaveFileOverwrite</key>
-				<true/>
-				<key>UUID</key>
-				<string>3D8050A6-77CF-4CC3-9F23-08BE9B15AC25</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Revisión reiniciada</string>
-				<key>WFTextActionText</key>
-				<string>pendiente</string>
-				<key>UUID</key>
-				<string>254BF894-F4E3-4BDD-9E95-FF5386259D19</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.save</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>254BF894-F4E3-4BDD-9E95-FF5386259D19</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Revisión reiniciada</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFAskWhereToSave</key>
-				<false/>
-				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/ultima_revision.txt</string>
-				<key>WFSaveFileOverwrite</key>
-				<true/>
-				<key>UUID</key>
-				<string>C85A5A6D-10A9-487F-936F-C8793A347816</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Versión instalada</string>
 				<key>WFTextActionText</key>
 				<dict>
 					<key>Value</key>
 					<dict>
 						<key>string</key>
-						<string>￼</string>
+						<string>{"version":"￼","idioma":"pendiente","frecuencia":"semanal","aviso":"si","rama":"main","ashell":"pendiente","revision":"pendiente"}</string>
 						<key>attachmentsByRange</key>
 						<dict>
-							<key>{0, 1}</key>
+							<key>{12, 1}</key>
 							<dict>
 								<key>Type</key>
 								<string>Variable</string>
@@ -680,8 +429,10 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenString</string>
 				</dict>
+				<key>CustomOutputName</key>
+				<string>Config inicial</string>
 				<key>UUID</key>
-				<string>A35FACFC-3DA9-4EAC-8433-A4CF1A7344E5</string>
+				<string>D559B8A1-8F57-471E-8ECB-96C69E3EFEA6</string>
 			</dict>
 		</dict>
 		<dict>
@@ -694,11 +445,11 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 					<key>Value</key>
 					<dict>
 						<key>OutputUUID</key>
-						<string>A35FACFC-3DA9-4EAC-8433-A4CF1A7344E5</string>
+						<string>D559B8A1-8F57-471E-8ECB-96C69E3EFEA6</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 						<key>OutputName</key>
-						<string>Versión instalada</string>
+						<string>Config inicial</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -706,11 +457,11 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>WFAskWhereToSave</key>
 				<false/>
 				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/version.txt</string>
+				<string>ReShortcutUnsign/config.txt</string>
 				<key>WFSaveFileOverwrite</key>
 				<true/>
 				<key>UUID</key>
-				<string>E1D7F4DA-F458-47CE-B93C-3253B7C866D1</string>
+				<string>356936B5-96CF-493C-B27C-BC04E6DD7989</string>
 			</dict>
 		</dict>
 		<dict>
@@ -732,15 +483,15 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>CustomOutputName</key>
-				<string>Rama guardada</string>
+				<string>Config actual</string>
 				<key>WFShowFilePicker</key>
 				<false/>
 				<key>WFGetFilePath</key>
-				<string>ReShortcutUnsign/rama.txt</string>
+				<string>ReShortcutUnsign/config.txt</string>
 				<key>WFFileErrorIfNotFound</key>
 				<false/>
 				<key>UUID</key>
-				<string>3FC022FF-E5C6-43D9-9572-FFEE01B44547</string>
+				<string>C8526A31-BBA1-4511-A7FF-8E4083032241</string>
 			</dict>
 		</dict>
 		<dict>
@@ -753,33 +504,226 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 					<key>Value</key>
 					<dict>
 						<key>OutputUUID</key>
-						<string>3FC022FF-E5C6-43D9-9572-FFEE01B44547</string>
+						<string>C8526A31-BBA1-4511-A7FF-8E4083032241</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 						<key>OutputName</key>
-						<string>Rama guardada</string>
+						<string>Config actual</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
 				</dict>
 				<key>CustomOutputName</key>
-				<string>Rama texto</string>
+				<string>Config actual texto</string>
 				<key>UUID</key>
-				<string>F63E84E2-B6FC-4132-A9B6-FDAE2719FD10</string>
+				<string>623884A5-9E74-48EB-9F57-04D4A70A8C1B</string>
 			</dict>
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.text.match</string>
+			<string>is.workflow.actions.detect.dictionary</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>CustomOutputName</key>
-				<string>Rama válida</string>
-				<key>WFMatchTextPattern</key>
-				<string>\A(?:main|dev)(?=\s*\Z)</string>
-				<key>WFMatchTextCaseSensitive</key>
-				<true/>
-				<key>text</key>
+				<string>Config</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputUUID</key>
+						<string>623884A5-9E74-48EB-9F57-04D4A70A8C1B</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Config actual texto</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>UUID</key>
+				<string>B10BACB2-65DD-484A-9904-824F091DF2B3</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.getvalueforkey</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>CustomOutputName</key>
+				<string>Idioma config</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputUUID</key>
+						<string>B10BACB2-65DD-484A-9904-824F091DF2B3</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Config</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFGetDictionaryValueType</key>
+				<string>Value</string>
+				<key>WFDictionaryKey</key>
+				<string>idioma</string>
+				<key>UUID</key>
+				<string>611F1F2A-05FC-42BA-B7FA-4166AEB5D4EB</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.getvalueforkey</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>CustomOutputName</key>
+				<string>Frecuencia config</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputUUID</key>
+						<string>B10BACB2-65DD-484A-9904-824F091DF2B3</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Config</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFGetDictionaryValueType</key>
+				<string>Value</string>
+				<key>WFDictionaryKey</key>
+				<string>frecuencia</string>
+				<key>UUID</key>
+				<string>921A8C7E-52BD-4797-B9D3-71E3EB33E75D</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.getvalueforkey</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>CustomOutputName</key>
+				<string>Aviso config</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputUUID</key>
+						<string>B10BACB2-65DD-484A-9904-824F091DF2B3</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Config</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFGetDictionaryValueType</key>
+				<string>Value</string>
+				<key>WFDictionaryKey</key>
+				<string>aviso</string>
+				<key>UUID</key>
+				<string>69E1809D-9D37-438C-8C49-E816EFEE0C0F</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.getvalueforkey</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>CustomOutputName</key>
+				<string>Rama config</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputUUID</key>
+						<string>B10BACB2-65DD-484A-9904-824F091DF2B3</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Config</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFGetDictionaryValueType</key>
+				<string>Value</string>
+				<key>WFDictionaryKey</key>
+				<string>rama</string>
+				<key>UUID</key>
+				<string>1224BF83-4D03-4A4B-9BB4-CE644FBFD3CF</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.getvalueforkey</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>CustomOutputName</key>
+				<string>a-Shell config</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputUUID</key>
+						<string>B10BACB2-65DD-484A-9904-824F091DF2B3</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Config</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFGetDictionaryValueType</key>
+				<string>Value</string>
+				<key>WFDictionaryKey</key>
+				<string>ashell</string>
+				<key>UUID</key>
+				<string>99C080EB-AADC-4C6A-B8EE-9353D8F77189</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.getvalueforkey</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>CustomOutputName</key>
+				<string>Revisión config</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputUUID</key>
+						<string>B10BACB2-65DD-484A-9904-824F091DF2B3</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Config</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFGetDictionaryValueType</key>
+				<string>Value</string>
+				<key>WFDictionaryKey</key>
+				<string>revision</string>
+				<key>UUID</key>
+				<string>0ADC78AF-A771-430F-A938-7CC216EA091A</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
 				<dict>
 					<key>Value</key>
 					<dict>
@@ -790,91 +734,21 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 							<key>{0, 1}</key>
 							<dict>
 								<key>OutputUUID</key>
-								<string>F63E84E2-B6FC-4132-A9B6-FDAE2719FD10</string>
+								<string>921A8C7E-52BD-4797-B9D3-71E3EB33E75D</string>
 								<key>Type</key>
 								<string>ActionOutput</string>
 								<key>OutputName</key>
-								<string>Rama texto</string>
+								<string>Frecuencia config</string>
 							</dict>
 						</dict>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenString</string>
 				</dict>
+				<key>CustomOutputName</key>
+				<string>Frecuencia config texto</string>
 				<key>UUID</key>
-				<string>12AE3C0D-8DCA-4111-87F2-8F61FF2E39BF</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFControlFlowMode</key>
-				<integer>0</integer>
-				<key>WFCondition</key>
-				<integer>100</integer>
-				<key>GroupingIdentifier</key>
-				<string>69249240-CCB9-4DA4-84AD-CE815D6D5589</string>
-				<key>WFInput</key>
-				<dict>
-					<key>Type</key>
-					<string>Variable</string>
-					<key>Variable</key>
-					<dict>
-						<key>Value</key>
-						<dict>
-							<key>OutputUUID</key>
-							<string>12AE3C0D-8DCA-4111-87F2-8F61FF2E39BF</string>
-							<key>Type</key>
-							<string>ActionOutput</string>
-							<key>OutputName</key>
-							<string>Rama válida</string>
-						</dict>
-						<key>WFSerializationType</key>
-						<string>WFTextTokenAttachment</string>
-					</dict>
-				</dict>
-				<key>UUID</key>
-				<string>C107B495-3971-45F7-8D68-A62887364F43</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>12AE3C0D-8DCA-4111-87F2-8F61FF2E39BF</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Rama válida</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFVariableName</key>
-				<string>Rama</string>
-				<key>UUID</key>
-				<string>AAD5B666-4989-4C2B-B7EE-88EAD79A29BF</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFControlFlowMode</key>
-				<integer>1</integer>
-				<key>GroupingIdentifier</key>
-				<string>69249240-CCB9-4DA4-84AD-CE815D6D5589</string>
-				<key>UUID</key>
-				<string>E3240520-68D0-44BB-B739-1C94027E7582</string>
+				<string>C7BEC858-F871-434F-889C-DE8D2FF92019</string>
 			</dict>
 		</dict>
 		<dict>
@@ -882,12 +756,65 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 			<string>is.workflow.actions.gettext</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
-				<key>CustomOutputName</key>
-				<string>Rama por defecto</string>
 				<key>WFTextActionText</key>
-				<string>main</string>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>￼</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>69E1809D-9D37-438C-8C49-E816EFEE0C0F</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>Aviso config</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>CustomOutputName</key>
+				<string>Aviso config texto</string>
 				<key>UUID</key>
-				<string>3118BD82-C87A-4C1A-9BFF-076E767A5C2A</string>
+				<string>2487CC98-CDE4-4555-9F6C-BBBC3AE938FF</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>￼</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>99C080EB-AADC-4C6A-B8EE-9353D8F77189</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>a-Shell config</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>CustomOutputName</key>
+				<string>a-Shell config texto</string>
+				<key>UUID</key>
+				<string>EB2E5906-CB76-49B1-B9FB-28208A3D6625</string>
 			</dict>
 		</dict>
 		<dict>
@@ -900,11 +827,86 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 					<key>Value</key>
 					<dict>
 						<key>OutputUUID</key>
-						<string>3118BD82-C87A-4C1A-9BFF-076E767A5C2A</string>
+						<string>611F1F2A-05FC-42BA-B7FA-4166AEB5D4EB</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 						<key>OutputName</key>
-						<string>Rama por defecto</string>
+						<string>Idioma config</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFVariableName</key>
+				<string>Idioma</string>
+				<key>UUID</key>
+				<string>7862F2A3-DE93-46DF-8305-AE6B037F2B51</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.setvariable</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputUUID</key>
+						<string>C7BEC858-F871-434F-889C-DE8D2FF92019</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Frecuencia config texto</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFVariableName</key>
+				<string>Frecuencia</string>
+				<key>UUID</key>
+				<string>E2EEF2F5-61E8-4AB0-B9D9-84CA4F1547F5</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.setvariable</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputUUID</key>
+						<string>2487CC98-CDE4-4555-9F6C-BBBC3AE938FF</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Aviso config texto</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFVariableName</key>
+				<string>Aviso</string>
+				<key>UUID</key>
+				<string>D46FA3E6-B36A-459B-97EF-F6E06A06E4A9</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.setvariable</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputUUID</key>
+						<string>1224BF83-4D03-4A4B-9BB4-CE644FBFD3CF</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Rama config</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -912,37 +914,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>WFVariableName</key>
 				<string>Rama</string>
 				<key>UUID</key>
-				<string>D4A44DC5-18FD-4B63-8C74-BA3D6F4C3D80</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-				<key>GroupingIdentifier</key>
-				<string>69249240-CCB9-4DA4-84AD-CE815D6D5589</string>
-				<key>UUID</key>
-				<string>C09A8624-D3B9-42C9-A9DF-2CC060165037</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.open</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Idioma primera vez</string>
-				<key>WFShowFilePicker</key>
-				<false/>
-				<key>WFGetFilePath</key>
-				<string>ReShortcutUnsign/idioma.txt</string>
-				<key>WFFileErrorIfNotFound</key>
-				<false/>
-				<key>UUID</key>
-				<string>30E557B0-80FF-4AF7-B8B3-3816B16EAEA5</string>
+				<string>214C10E6-D1FA-49F8-9621-90F1F5085AE3</string>
 			</dict>
 		</dict>
 		<dict>
@@ -966,12 +938,10 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<dict>
 							<key>{0, 1}</key>
 							<dict>
-								<key>OutputUUID</key>
-								<string>30E557B0-80FF-4AF7-B8B3-3816B16EAEA5</string>
 								<key>Type</key>
-								<string>ActionOutput</string>
-								<key>OutputName</key>
-								<string>Idioma primera vez</string>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Idioma</string>
 							</dict>
 						</dict>
 					</dict>
@@ -1066,7 +1036,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.save</string>
+			<string>is.workflow.actions.setvariable</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>WFInput</key>
@@ -1083,14 +1053,10 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
 				</dict>
-				<key>WFAskWhereToSave</key>
-				<false/>
-				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/idioma.txt</string>
-				<key>WFSaveFileOverwrite</key>
-				<true/>
+				<key>WFVariableName</key>
+				<string>Idioma</string>
 				<key>UUID</key>
-				<string>F100B7C2-6696-420C-B6C5-7CAAEAB5B4AB</string>
+				<string>03D6A1FE-D8C3-4BD7-8DD8-397D6D0455D7</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1398,7 +1364,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.save</string>
+			<string>is.workflow.actions.setvariable</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>WFInput</key>
@@ -1415,14 +1381,10 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
 				</dict>
-				<key>WFAskWhereToSave</key>
-				<false/>
-				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/idioma.txt</string>
-				<key>WFSaveFileOverwrite</key>
-				<true/>
+				<key>WFVariableName</key>
+				<string>Idioma</string>
 				<key>UUID</key>
-				<string>C5EB85D2-392E-48DE-AF3D-0FB5A15737B3</string>
+				<string>188EBE8B-6EE2-47B7-9573-54D8FB20D51D</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1455,6 +1417,112 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>{"version":"￼","idioma":"￼","frecuencia":"￼","aviso":"￼","rama":"￼","ashell":"￼","revision":"￼"}</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{12, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Version</string>
+							</dict>
+							<key>{25, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Idioma</string>
+							</dict>
+							<key>{42, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Frecuencia</string>
+							</dict>
+							<key>{54, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Aviso</string>
+							</dict>
+							<key>{65, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Rama</string>
+							</dict>
+							<key>{78, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>99C080EB-AADC-4C6A-B8EE-9353D8F77189</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>a-Shell config</string>
+							</dict>
+							<key>{93, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>0ADC78AF-A771-430F-A938-7CC216EA091A</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>Revisión config</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>CustomOutputName</key>
+				<string>Config idioma</string>
+				<key>UUID</key>
+				<string>1500A112-01DD-4D13-938A-E9F5F2F26E3F</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.documentpicker.save</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputUUID</key>
+						<string>1500A112-01DD-4D13-938A-E9F5F2F26E3F</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Config idioma</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFAskWhereToSave</key>
+				<false/>
+				<key>WFFileDestinationPath</key>
+				<string>ReShortcutUnsign/config.txt</string>
+				<key>WFSaveFileOverwrite</key>
+				<true/>
+				<key>UUID</key>
+				<string>A2A5FBC9-55BF-4655-BCF9-FFFEBC7D25CC</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
 			<string>is.workflow.actions.conditional</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
@@ -1464,94 +1532,6 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<string>C5198686-362C-44F7-B31D-B1B04D9FA9B3</string>
 				<key>UUID</key>
 				<string>3F823322-F15C-4190-9987-C7F0D2889C4A</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.open</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Idioma guardado</string>
-				<key>WFShowFilePicker</key>
-				<false/>
-				<key>WFGetFilePath</key>
-				<string>ReShortcutUnsign/idioma.txt</string>
-				<key>WFFileErrorIfNotFound</key>
-				<false/>
-				<key>UUID</key>
-				<string>11C73D47-A87D-4D98-B79F-7435434C5680</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.text.match</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Código de idioma</string>
-				<key>WFMatchTextPattern</key>
-				<string>\A\s*[a-z]{2}(?=\s*\Z)</string>
-				<key>WFMatchTextCaseSensitive</key>
-				<false/>
-				<key>text</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>string</key>
-						<string>￼</string>
-						<key>attachmentsByRange</key>
-						<dict>
-							<key>{0, 1}</key>
-							<dict>
-								<key>OutputUUID</key>
-								<string>11C73D47-A87D-4D98-B79F-7435434C5680</string>
-								<key>Type</key>
-								<string>ActionOutput</string>
-								<key>OutputName</key>
-								<string>Idioma guardado</string>
-							</dict>
-						</dict>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenString</string>
-				</dict>
-				<key>UUID</key>
-				<string>F4448F28-B0A6-4705-942D-213365E19E31</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>3606C081-9B30-44EB-A971-97A36C680307</string>
-				<key>WFControlFlowMode</key>
-				<integer>0</integer>
-				<key>WFCondition</key>
-				<integer>100</integer>
-				<key>WFInput</key>
-				<dict>
-					<key>Type</key>
-					<string>Variable</string>
-					<key>Variable</key>
-					<dict>
-						<key>Value</key>
-						<dict>
-							<key>OutputUUID</key>
-							<string>F4448F28-B0A6-4705-942D-213365E19E31</string>
-							<key>Type</key>
-							<string>ActionOutput</string>
-							<key>OutputName</key>
-							<string>Código de idioma</string>
-						</dict>
-						<key>WFSerializationType</key>
-						<string>WFTextTokenAttachment</string>
-					</dict>
-				</dict>
-				<key>UUID</key>
-				<string>D05379BC-5AA4-4DE6-8587-C942CC57F625</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1573,12 +1553,10 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<dict>
 							<key>{22, 1}</key>
 							<dict>
-								<key>OutputUUID</key>
-								<string>F4448F28-B0A6-4705-942D-213365E19E31</string>
 								<key>Type</key>
-								<string>ActionOutput</string>
-								<key>OutputName</key>
-								<string>Código de idioma</string>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Idioma</string>
 							</dict>
 						</dict>
 					</dict>
@@ -1623,29 +1601,6 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				</dict>
 				<key>UUID</key>
 				<string>8C00EBCA-0D70-4EE9-BC83-08FC4C7A8027</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFVariableName</key>
-				<string>Idioma</string>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>F4448F28-B0A6-4705-942D-213365E19E31</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Código de idioma</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -1913,315 +1868,6 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<integer>2</integer>
 				<key>UUID</key>
 				<string>D5145BEE-F4C5-4952-ACFB-0BCBDBAD10FD</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>3606C081-9B30-44EB-A971-97A36C680307</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-				<key>UUID</key>
-				<string>39431BB1-C313-432A-9BEC-0B62E678621B</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.open</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Frecuencia guardada</string>
-				<key>WFShowFilePicker</key>
-				<false/>
-				<key>WFGetFilePath</key>
-				<string>ReShortcutUnsign/frecuencia.txt</string>
-				<key>WFFileErrorIfNotFound</key>
-				<false/>
-				<key>UUID</key>
-				<string>23BF127A-0BAF-44B5-BDFA-36CCD1CDBB0B</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.detect.text</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Frecuencia texto</string>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>23BF127A-0BAF-44B5-BDFA-36CCD1CDBB0B</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Frecuencia guardada</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>UUID</key>
-				<string>8A658CA7-C7A2-4C57-8179-23701629FC94</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>8A658CA7-C7A2-4C57-8179-23701629FC94</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Frecuencia texto</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFVariableName</key>
-				<string>Frecuencia</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Type</key>
-					<string>Variable</string>
-					<key>Variable</key>
-					<dict>
-						<key>Value</key>
-						<dict>
-							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Frecuencia</string>
-						</dict>
-						<key>WFSerializationType</key>
-						<string>WFTextTokenAttachment</string>
-					</dict>
-				</dict>
-				<key>WFControlFlowMode</key>
-				<integer>0</integer>
-				<key>WFCondition</key>
-				<integer>101</integer>
-				<key>GroupingIdentifier</key>
-				<string>F0791BE4-FD53-4C98-A1FD-6CCA37EBBF5E</string>
-				<key>UUID</key>
-				<string>F35A893A-2A8E-44F9-9464-D99C2537E4DA</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Frecuencia por defecto</string>
-				<key>WFTextActionText</key>
-				<string>semanal</string>
-				<key>UUID</key>
-				<string>4BD9A58B-6BE5-44A4-97BE-DB952A983340</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>4BD9A58B-6BE5-44A4-97BE-DB952A983340</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Frecuencia por defecto</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFVariableName</key>
-				<string>Frecuencia</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>F0791BE4-FD53-4C98-A1FD-6CCA37EBBF5E</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-				<key>UUID</key>
-				<string>0B3ABD16-8950-43AC-AF5A-D0BFC3923FBE</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.open</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFShowFilePicker</key>
-				<false/>
-				<key>WFGetFilePath</key>
-				<string>ReShortcutUnsign/aviso.txt</string>
-				<key>WFFileErrorIfNotFound</key>
-				<false/>
-				<key>CustomOutputName</key>
-				<string>Aviso guardado</string>
-				<key>UUID</key>
-				<string>71024FC7-6B18-4C80-94DE-81BD575A2AEA</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.detect.text</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>71024FC7-6B18-4C80-94DE-81BD575A2AEA</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Aviso guardado</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>CustomOutputName</key>
-				<string>Aviso texto</string>
-				<key>UUID</key>
-				<string>C0136545-FECB-4ADF-B873-3492D5BF7372</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>C0136545-FECB-4ADF-B873-3492D5BF7372</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Aviso texto</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFVariableName</key>
-				<string>Aviso</string>
-				<key>UUID</key>
-				<string>5DA19A04-14E7-40B3-A7CE-97C27B597748</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Type</key>
-					<string>Variable</string>
-					<key>Variable</key>
-					<dict>
-						<key>Value</key>
-						<dict>
-							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Aviso</string>
-						</dict>
-						<key>WFSerializationType</key>
-						<string>WFTextTokenAttachment</string>
-					</dict>
-				</dict>
-				<key>WFControlFlowMode</key>
-				<integer>0</integer>
-				<key>WFCondition</key>
-				<integer>101</integer>
-				<key>GroupingIdentifier</key>
-				<string>C68F49D7-EC70-4A2F-984E-75B4E12CA745</string>
-				<key>UUID</key>
-				<string>522B43ED-3446-4377-92FE-1655AB6C45BF</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFTextActionText</key>
-				<string>si</string>
-				<key>CustomOutputName</key>
-				<string>Aviso por defecto</string>
-				<key>UUID</key>
-				<string>A63E8BAC-F173-4C09-B542-1C8A0B438EA8</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>A63E8BAC-F173-4C09-B542-1C8A0B438EA8</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Aviso por defecto</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFVariableName</key>
-				<string>Aviso</string>
-				<key>UUID</key>
-				<string>EF61CBE3-5BA7-49CF-89AB-97F796F2E502</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>C68F49D7-EC70-4A2F-984E-75B4E12CA745</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-				<key>UUID</key>
-				<string>0E0AB88D-5264-4F51-BABB-A6ADD9D38A6B</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2947,19 +2593,47 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.open</string>
+			<string>is.workflow.actions.getvalueforkey</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>CustomOutputName</key>
-				<string>Última revisión</string>
-				<key>WFShowFilePicker</key>
-				<false/>
-				<key>WFGetFilePath</key>
-				<string>ReShortcutUnsign/ultima_revision.txt</string>
-				<key>WFFileErrorIfNotFound</key>
-				<false/>
+				<string>Rama etiqueta</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>Variable</string>
+						<key>VariableName</key>
+						<string>Textos</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFGetDictionaryValueType</key>
+				<string>Value</string>
+				<key>WFDictionaryKey</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>cfg_branch_￼</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{11, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Rama</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
 				<key>UUID</key>
-				<string>349EED52-9608-47EF-86CE-A2D53E12ED31</string>
+				<string>C4C307C5-EF6A-439D-998B-B4A8AE6B49D8</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2984,11 +2658,11 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 							<key>{0, 1}</key>
 							<dict>
 								<key>OutputUUID</key>
-								<string>349EED52-9608-47EF-86CE-A2D53E12ED31</string>
+								<string>0ADC78AF-A771-430F-A938-7CC216EA091A</string>
 								<key>Type</key>
 								<string>ActionOutput</string>
 								<key>OutputName</key>
-								<string>Última revisión</string>
+								<string>Revisión config</string>
 							</dict>
 							<key>{2, 1}</key>
 							<dict>
@@ -3122,10 +2796,54 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 					<key>Value</key>
 					<dict>
 						<key>string</key>
-						<string>￼</string>
+						<string>{"version":"￼","idioma":"￼","frecuencia":"￼","aviso":"￼","rama":"￼","ashell":"￼","revision":"￼"}</string>
 						<key>attachmentsByRange</key>
 						<dict>
-							<key>{0, 1}</key>
+							<key>{12, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Version</string>
+							</dict>
+							<key>{25, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Idioma</string>
+							</dict>
+							<key>{42, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Frecuencia</string>
+							</dict>
+							<key>{54, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Aviso</string>
+							</dict>
+							<key>{65, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Rama</string>
+							</dict>
+							<key>{78, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>99C080EB-AADC-4C6A-B8EE-9353D8F77189</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>a-Shell config</string>
+							</dict>
+							<key>{93, 1}</key>
 							<dict>
 								<key>Type</key>
 								<string>Variable</string>
@@ -3138,7 +2856,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>CustomOutputName</key>
-				<string>Fecha de revisión</string>
+				<string>Config nueva</string>
 				<key>UUID</key>
 				<string>9036D23D-DC39-4A17-9719-8A275FB33F0B</string>
 			</dict>
@@ -3157,7 +2875,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 						<key>OutputName</key>
-						<string>Fecha de revisión</string>
+						<string>Config nueva</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -3165,7 +2883,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>WFAskWhereToSave</key>
 				<false/>
 				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/ultima_revision.txt</string>
+				<string>ReShortcutUnsign/config.txt</string>
 				<key>WFSaveFileOverwrite</key>
 				<true/>
 				<key>UUID</key>
@@ -3522,10 +3240,54 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 					<key>Value</key>
 					<dict>
 						<key>string</key>
-						<string>￼</string>
+						<string>{"version":"￼","idioma":"￼","frecuencia":"￼","aviso":"￼","rama":"￼","ashell":"￼","revision":"￼"}</string>
 						<key>attachmentsByRange</key>
 						<dict>
-							<key>{0, 1}</key>
+							<key>{12, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Version</string>
+							</dict>
+							<key>{25, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Idioma</string>
+							</dict>
+							<key>{42, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Frecuencia</string>
+							</dict>
+							<key>{54, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Aviso</string>
+							</dict>
+							<key>{65, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Rama</string>
+							</dict>
+							<key>{78, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>99C080EB-AADC-4C6A-B8EE-9353D8F77189</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>a-Shell config</string>
+							</dict>
+							<key>{93, 1}</key>
 							<dict>
 								<key>Type</key>
 								<string>Variable</string>
@@ -3538,7 +3300,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>CustomOutputName</key>
-				<string>Fecha de revisión</string>
+				<string>Config nueva</string>
 				<key>UUID</key>
 				<string>0C85DEB4-92C8-4FF6-9387-AC13F75362A1</string>
 			</dict>
@@ -3557,7 +3319,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 						<key>OutputName</key>
-						<string>Fecha de revisión</string>
+						<string>Config nueva</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -3565,7 +3327,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>WFAskWhereToSave</key>
 				<false/>
 				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/ultima_revision.txt</string>
+				<string>ReShortcutUnsign/config.txt</string>
 				<key>WFSaveFileOverwrite</key>
 				<true/>
 				<key>UUID</key>
@@ -3708,10 +3470,54 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 					<key>Value</key>
 					<dict>
 						<key>string</key>
-						<string>￼</string>
+						<string>{"version":"￼","idioma":"￼","frecuencia":"￼","aviso":"￼","rama":"￼","ashell":"￼","revision":"￼"}</string>
 						<key>attachmentsByRange</key>
 						<dict>
-							<key>{0, 1}</key>
+							<key>{12, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Version</string>
+							</dict>
+							<key>{25, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Idioma</string>
+							</dict>
+							<key>{42, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Frecuencia</string>
+							</dict>
+							<key>{54, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Aviso</string>
+							</dict>
+							<key>{65, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Rama</string>
+							</dict>
+							<key>{78, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>99C080EB-AADC-4C6A-B8EE-9353D8F77189</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>a-Shell config</string>
+							</dict>
+							<key>{93, 1}</key>
 							<dict>
 								<key>Type</key>
 								<string>Variable</string>
@@ -3724,7 +3530,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>CustomOutputName</key>
-				<string>Fecha de revisión</string>
+				<string>Config nueva</string>
 				<key>UUID</key>
 				<string>665F927F-B57F-4EEF-B117-16D768FEAACD</string>
 			</dict>
@@ -3743,7 +3549,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 						<key>OutputName</key>
-						<string>Fecha de revisión</string>
+						<string>Config nueva</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -3751,7 +3557,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>WFAskWhereToSave</key>
 				<false/>
 				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/ultima_revision.txt</string>
+				<string>ReShortcutUnsign/config.txt</string>
 				<key>WFSaveFileOverwrite</key>
 				<true/>
 				<key>UUID</key>
@@ -4209,6 +4015,33 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.getvalueforkey</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>CustomOutputName</key>
+				<string>menu_update_branch</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>Variable</string>
+						<key>VariableName</key>
+						<string>Textos</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFGetDictionaryValueType</key>
+				<string>Value</string>
+				<key>WFDictionaryKey</key>
+				<string>menu_update_branch</string>
+				<key>UUID</key>
+				<string>8E1F3D91-2947-4C88-812F-7CCC16E32A90</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
 			<string>is.workflow.actions.choosefrommenu</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
@@ -4224,6 +4057,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<string>⚡ ￼
 📦 ￼ ￼
 🆕 ￼ ￼
+🌿 ￼ ￼
 
 📝 ￼</string>
 						<key>attachmentsByRange</key>
@@ -4273,7 +4107,25 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 								<key>OutputName</key>
 								<string>Versión remota</string>
 							</dict>
-							<key>{22, 1}</key>
+							<key>{21, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>8E1F3D91-2947-4C88-812F-7CCC16E32A90</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>menu_update_branch</string>
+							</dict>
+							<key>{23, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>C4C307C5-EF6A-439D-998B-B4A8AE6B49D8</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>Rama etiqueta</string>
+							</dict>
+							<key>{29, 1}</key>
 							<dict>
 								<key>OutputUUID</key>
 								<string>C4C87503-131F-41AB-A9AB-201A87D7E1E7</string>
@@ -4541,6 +4393,17 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				</dict>
 				<key>UUID</key>
 				<string>8F4DFC7C-2EE8-4243-80B0-7BA6585E1143</string>
+				<key>WFAppIdentifier</key>
+				<string>com.apple.shortcuts</string>
+				<key>WFSelectedApp</key>
+				<dict>
+					<key>BundleIdentifier</key>
+					<string>com.apple.shortcuts</string>
+					<key>Name</key>
+					<string>Atajos</string>
+					<key>TeamIdentifier</key>
+					<string>0000000000</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -6662,6 +6525,60 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.getvalueforkey</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>CustomOutputName</key>
+				<string>cfg_language</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>Variable</string>
+						<key>VariableName</key>
+						<string>Textos</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFGetDictionaryValueType</key>
+				<string>Value</string>
+				<key>WFDictionaryKey</key>
+				<string>cfg_language</string>
+				<key>UUID</key>
+				<string>AA5EAC24-39A9-4CB3-BC4B-5DCE992568FE</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.getvalueforkey</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>CustomOutputName</key>
+				<string>alert_cfg_language_message</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>Variable</string>
+						<key>VariableName</key>
+						<string>Textos</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFGetDictionaryValueType</key>
+				<string>Value</string>
+				<key>WFDictionaryKey</key>
+				<string>alert_cfg_language_message</string>
+				<key>UUID</key>
+				<string>103DA4D4-B53F-4CBD-A704-1A6C92F0CA7C</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
 			<string>is.workflow.actions.choosefrommenu</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
@@ -6728,10 +6645,12 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 							</dict>
 							<key>{27, 1}</key>
 							<dict>
+								<key>OutputUUID</key>
+								<string>C4C307C5-EF6A-439D-998B-B4A8AE6B49D8</string>
 								<key>Type</key>
-								<string>Variable</string>
-								<key>VariableName</key>
-								<string>Rama</string>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>Rama etiqueta</string>
 							</dict>
 						</dict>
 					</dict>
@@ -6828,9 +6747,19 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 							<key>Value</key>
 							<dict>
 								<key>string</key>
-								<string>🌐 Idioma / Language</string>
+								<string>🌐 ￼</string>
 								<key>attachmentsByRange</key>
-								<dict/>
+								<dict>
+									<key>{3, 1}</key>
+									<dict>
+										<key>OutputUUID</key>
+										<string>AA5EAC24-39A9-4CB3-BC4B-5DCE992568FE</string>
+										<key>Type</key>
+										<string>ActionOutput</string>
+										<key>OutputName</key>
+										<string>cfg_language</string>
+									</dict>
+								</dict>
 							</dict>
 							<key>WFSerializationType</key>
 							<string>WFTextTokenString</string>
@@ -7124,9 +7053,66 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>CustomOutputName</key>
-				<string>Frecuencia nueva</string>
+				<string>Config nueva</string>
 				<key>WFTextActionText</key>
-				<string>diaria</string>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>{"version":"￼","idioma":"￼","frecuencia":"diaria","aviso":"￼","rama":"￼","ashell":"￼","revision":"￼"}</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{12, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Version</string>
+							</dict>
+							<key>{25, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Idioma</string>
+							</dict>
+							<key>{59, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Aviso</string>
+							</dict>
+							<key>{70, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Rama</string>
+							</dict>
+							<key>{83, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>99C080EB-AADC-4C6A-B8EE-9353D8F77189</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>a-Shell config</string>
+							</dict>
+							<key>{98, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>0ADC78AF-A771-430F-A938-7CC216EA091A</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>Revisión config</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
 				<key>UUID</key>
 				<string>B268850E-C08C-4176-8CE3-DDCD6B800879</string>
 			</dict>
@@ -7145,7 +7131,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 						<key>OutputName</key>
-						<string>Frecuencia nueva</string>
+						<string>Config nueva</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -7153,7 +7139,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>WFAskWhereToSave</key>
 				<false/>
 				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/frecuencia.txt</string>
+				<string>ReShortcutUnsign/config.txt</string>
 				<key>WFSaveFileOverwrite</key>
 				<true/>
 				<key>UUID</key>
@@ -7262,9 +7248,66 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>CustomOutputName</key>
-				<string>Frecuencia nueva</string>
+				<string>Config nueva</string>
 				<key>WFTextActionText</key>
-				<string>semanal</string>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>{"version":"￼","idioma":"￼","frecuencia":"semanal","aviso":"￼","rama":"￼","ashell":"￼","revision":"￼"}</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{12, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Version</string>
+							</dict>
+							<key>{25, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Idioma</string>
+							</dict>
+							<key>{60, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Aviso</string>
+							</dict>
+							<key>{71, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Rama</string>
+							</dict>
+							<key>{84, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>99C080EB-AADC-4C6A-B8EE-9353D8F77189</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>a-Shell config</string>
+							</dict>
+							<key>{99, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>0ADC78AF-A771-430F-A938-7CC216EA091A</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>Revisión config</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
 				<key>UUID</key>
 				<string>0A8DCD24-0E8F-49E9-822E-8AEC87689F9F</string>
 			</dict>
@@ -7283,7 +7326,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 						<key>OutputName</key>
-						<string>Frecuencia nueva</string>
+						<string>Config nueva</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -7291,7 +7334,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>WFAskWhereToSave</key>
 				<false/>
 				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/frecuencia.txt</string>
+				<string>ReShortcutUnsign/config.txt</string>
 				<key>WFSaveFileOverwrite</key>
 				<true/>
 				<key>UUID</key>
@@ -7400,9 +7443,66 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>CustomOutputName</key>
-				<string>Frecuencia nueva</string>
+				<string>Config nueva</string>
 				<key>WFTextActionText</key>
-				<string>mensual</string>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>{"version":"￼","idioma":"￼","frecuencia":"mensual","aviso":"￼","rama":"￼","ashell":"￼","revision":"￼"}</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{12, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Version</string>
+							</dict>
+							<key>{25, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Idioma</string>
+							</dict>
+							<key>{60, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Aviso</string>
+							</dict>
+							<key>{71, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Rama</string>
+							</dict>
+							<key>{84, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>99C080EB-AADC-4C6A-B8EE-9353D8F77189</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>a-Shell config</string>
+							</dict>
+							<key>{99, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>0ADC78AF-A771-430F-A938-7CC216EA091A</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>Revisión config</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
 				<key>UUID</key>
 				<string>582E2438-B77E-42FC-94D2-879F4AF410B9</string>
 			</dict>
@@ -7421,7 +7521,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 						<key>OutputName</key>
-						<string>Frecuencia nueva</string>
+						<string>Config nueva</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -7429,7 +7529,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>WFAskWhereToSave</key>
 				<false/>
 				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/frecuencia.txt</string>
+				<string>ReShortcutUnsign/config.txt</string>
 				<key>WFSaveFileOverwrite</key>
 				<true/>
 				<key>UUID</key>
@@ -7538,9 +7638,57 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>CustomOutputName</key>
-				<string>Frecuencia nueva</string>
+				<string>Config nueva</string>
 				<key>WFTextActionText</key>
-				<string>manual</string>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>{"version":"￼","idioma":"￼","frecuencia":"manual","aviso":"￼","rama":"￼","ashell":"￼","revision":"manual"}</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{12, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Version</string>
+							</dict>
+							<key>{25, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Idioma</string>
+							</dict>
+							<key>{59, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Aviso</string>
+							</dict>
+							<key>{70, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Rama</string>
+							</dict>
+							<key>{83, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>99C080EB-AADC-4C6A-B8EE-9353D8F77189</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>a-Shell config</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
 				<key>UUID</key>
 				<string>1E908AF4-C18E-4AA8-BCA3-BF327C6F5976</string>
 			</dict>
@@ -7559,7 +7707,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 						<key>OutputName</key>
-						<string>Frecuencia nueva</string>
+						<string>Config nueva</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -7567,53 +7715,11 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>WFAskWhereToSave</key>
 				<false/>
 				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/frecuencia.txt</string>
+				<string>ReShortcutUnsign/config.txt</string>
 				<key>WFSaveFileOverwrite</key>
 				<true/>
 				<key>UUID</key>
 				<string>60E56B3D-7FBE-4D16-9092-7AC4FF431193</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Marca manual</string>
-				<key>WFTextActionText</key>
-				<string>manual</string>
-				<key>UUID</key>
-				<string>3710EBBF-B249-4BA7-AA94-CA92F9A4100E</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.save</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>3710EBBF-B249-4BA7-AA94-CA92F9A4100E</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Marca manual</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFAskWhereToSave</key>
-				<false/>
-				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/ultima_revision.txt</string>
-				<key>WFSaveFileOverwrite</key>
-				<true/>
-				<key>UUID</key>
-				<string>25F9164B-CCCB-4354-8EAE-46C787D7534C</string>
 			</dict>
 		</dict>
 		<dict>
@@ -7870,9 +7976,66 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>WFTextActionText</key>
-				<string>si</string>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>{"version":"￼","idioma":"￼","frecuencia":"￼","aviso":"si","rama":"￼","ashell":"￼","revision":"￼"}</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{12, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Version</string>
+							</dict>
+							<key>{25, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Idioma</string>
+							</dict>
+							<key>{42, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Frecuencia</string>
+							</dict>
+							<key>{66, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Rama</string>
+							</dict>
+							<key>{79, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>99C080EB-AADC-4C6A-B8EE-9353D8F77189</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>a-Shell config</string>
+							</dict>
+							<key>{94, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>0ADC78AF-A771-430F-A938-7CC216EA091A</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>Revisión config</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
 				<key>CustomOutputName</key>
-				<string>Aviso nuevo</string>
+				<string>Config nueva</string>
 				<key>UUID</key>
 				<string>A1F17CB8-9EBE-40C3-9C1E-F853CD34A835</string>
 			</dict>
@@ -7891,7 +8054,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 						<key>OutputName</key>
-						<string>Aviso nuevo</string>
+						<string>Config nueva</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -7899,7 +8062,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>WFAskWhereToSave</key>
 				<false/>
 				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/aviso.txt</string>
+				<string>ReShortcutUnsign/config.txt</string>
 				<key>WFSaveFileOverwrite</key>
 				<true/>
 				<key>UUID</key>
@@ -8008,9 +8171,66 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>WFTextActionText</key>
-				<string>no</string>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>{"version":"￼","idioma":"￼","frecuencia":"￼","aviso":"no","rama":"￼","ashell":"￼","revision":"￼"}</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{12, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Version</string>
+							</dict>
+							<key>{25, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Idioma</string>
+							</dict>
+							<key>{42, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Frecuencia</string>
+							</dict>
+							<key>{66, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Rama</string>
+							</dict>
+							<key>{79, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>99C080EB-AADC-4C6A-B8EE-9353D8F77189</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>a-Shell config</string>
+							</dict>
+							<key>{94, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>0ADC78AF-A771-430F-A938-7CC216EA091A</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>Revisión config</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
 				<key>CustomOutputName</key>
-				<string>Aviso nuevo</string>
+				<string>Config nueva</string>
 				<key>UUID</key>
 				<string>2FC2116E-33D9-4FE9-9D63-EEA6BE907AC0</string>
 			</dict>
@@ -8029,7 +8249,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 						<key>OutputName</key>
-						<string>Aviso nuevo</string>
+						<string>Config nueva</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -8037,7 +8257,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>WFAskWhereToSave</key>
 				<false/>
 				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/aviso.txt</string>
+				<string>ReShortcutUnsign/config.txt</string>
 				<key>WFSaveFileOverwrite</key>
 				<true/>
 				<key>UUID</key>
@@ -8191,10 +8411,12 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 							</dict>
 							<key>{10, 1}</key>
 							<dict>
+								<key>OutputUUID</key>
+								<string>C4C307C5-EF6A-439D-998B-B4A8AE6B49D8</string>
 								<key>Type</key>
-								<string>Variable</string>
-								<key>VariableName</key>
-								<string>Rama</string>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>Rama etiqueta</string>
 							</dict>
 						</dict>
 					</dict>
@@ -8298,9 +8520,57 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>CustomOutputName</key>
-				<string>Rama nueva</string>
+				<string>Config nueva</string>
 				<key>WFTextActionText</key>
-				<string>main</string>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>{"version":"￼","idioma":"￼","frecuencia":"￼","aviso":"￼","rama":"main","ashell":"￼","revision":"pendiente"}</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{12, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Version</string>
+							</dict>
+							<key>{25, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Idioma</string>
+							</dict>
+							<key>{42, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Frecuencia</string>
+							</dict>
+							<key>{54, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Aviso</string>
+							</dict>
+							<key>{81, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>99C080EB-AADC-4C6A-B8EE-9353D8F77189</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>a-Shell config</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
 				<key>UUID</key>
 				<string>7E7D44C1-81B6-4EB7-9D89-DD7D238C20EA</string>
 			</dict>
@@ -8319,7 +8589,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 						<key>OutputName</key>
-						<string>Rama nueva</string>
+						<string>Config nueva</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -8327,53 +8597,11 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>WFAskWhereToSave</key>
 				<false/>
 				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/rama.txt</string>
+				<string>ReShortcutUnsign/config.txt</string>
 				<key>WFSaveFileOverwrite</key>
 				<true/>
 				<key>UUID</key>
 				<string>44C454DD-F867-43E1-8DCD-3C5365874233</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Marca pendiente</string>
-				<key>WFTextActionText</key>
-				<string>pendiente</string>
-				<key>UUID</key>
-				<string>21BEE6B4-5E8A-4832-AF6A-58A1E2907F99</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.save</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>21BEE6B4-5E8A-4832-AF6A-58A1E2907F99</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Marca pendiente</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFAskWhereToSave</key>
-				<false/>
-				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/ultima_revision.txt</string>
-				<key>WFSaveFileOverwrite</key>
-				<true/>
-				<key>UUID</key>
-				<string>D26E8BA5-8E72-46B7-A892-FEB8EE12045D</string>
 			</dict>
 		</dict>
 		<dict>
@@ -8469,9 +8697,57 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>CustomOutputName</key>
-				<string>Rama nueva</string>
+				<string>Config nueva</string>
 				<key>WFTextActionText</key>
-				<string>dev</string>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>{"version":"￼","idioma":"￼","frecuencia":"￼","aviso":"￼","rama":"dev","ashell":"￼","revision":"pendiente"}</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{12, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Version</string>
+							</dict>
+							<key>{25, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Idioma</string>
+							</dict>
+							<key>{42, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Frecuencia</string>
+							</dict>
+							<key>{54, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Aviso</string>
+							</dict>
+							<key>{80, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>99C080EB-AADC-4C6A-B8EE-9353D8F77189</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>a-Shell config</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
 				<key>UUID</key>
 				<string>772FF0BD-BBD5-4199-85EE-3D27152FC89F</string>
 			</dict>
@@ -8490,7 +8766,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 						<key>OutputName</key>
-						<string>Rama nueva</string>
+						<string>Config nueva</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -8498,53 +8774,11 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>WFAskWhereToSave</key>
 				<false/>
 				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/rama.txt</string>
+				<string>ReShortcutUnsign/config.txt</string>
 				<key>WFSaveFileOverwrite</key>
 				<true/>
 				<key>UUID</key>
 				<string>A9E5BE11-A9C6-42D6-9BEC-EC3562896D63</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Marca pendiente</string>
-				<key>WFTextActionText</key>
-				<string>pendiente</string>
-				<key>UUID</key>
-				<string>B4B306FA-3424-4294-9806-F91EE0D1799B</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.save</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>B4B306FA-3424-4294-9806-F91EE0D1799B</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Marca pendiente</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFAskWhereToSave</key>
-				<false/>
-				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/ultima_revision.txt</string>
-				<key>WFSaveFileOverwrite</key>
-				<true/>
-				<key>UUID</key>
-				<string>B31FB39B-ED74-483E-A099-627CB576817B</string>
 			</dict>
 		</dict>
 		<dict>
@@ -8625,44 +8859,26 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 				<key>WFMenuItemTitle</key>
-				<string>🌐 Idioma / Language</string>
+				<string>cfg_language</string>
 				<key>UUID</key>
 				<string>2B8B4DDF-D82F-497C-84C7-FECA18FE6CD5</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.choosefrommenu</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>E7042DB6-518C-48F8-91E5-74E138D4DEC1</string>
-				<key>WFControlFlowMode</key>
-				<integer>0</integer>
-				<key>WFMenuPrompt</key>
-				<string>🌐 Idioma / Language</string>
-				<key>WFMenuItems</key>
-				<array>
-					<string>🇪🇸 Español</string>
-					<string>🇬🇧 English</string>
-				</array>
-				<key>UUID</key>
-				<string>0E8BC6FF-F0C5-46A6-8638-1E4C3C71389C</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.choosefrommenu</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>E7042DB6-518C-48F8-91E5-74E138D4DEC1</string>
-				<key>WFControlFlowMode</key>
-				<integer>1</integer>
-				<key>WFMenuItemTitle</key>
-				<string>🇪🇸 Español</string>
-				<key>UUID</key>
-				<string>13EAE792-C085-4CCE-BE9A-C600516F8FC9</string>
+				<key>WFMenuItemAttributedTitle</key>
+				<dict>
+					<key>string</key>
+					<string>🌐 ￼</string>
+					<key>attachmentsByRange</key>
+					<dict>
+						<key>{3, 1}</key>
+						<dict>
+							<key>OutputUUID</key>
+							<string>AA5EAC24-39A9-4CB3-BC4B-5DCE992568FE</string>
+							<key>Type</key>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>cfg_language</string>
+						</dict>
+					</dict>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -8671,9 +8887,66 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>CustomOutputName</key>
-				<string>Idioma elegido</string>
+				<string>Config nueva</string>
 				<key>WFTextActionText</key>
-				<string>es</string>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>{"version":"￼","idioma":"pendiente","frecuencia":"￼","aviso":"￼","rama":"￼","ashell":"￼","revision":"￼"}</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{12, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Version</string>
+							</dict>
+							<key>{50, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Frecuencia</string>
+							</dict>
+							<key>{62, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Aviso</string>
+							</dict>
+							<key>{73, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Rama</string>
+							</dict>
+							<key>{86, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>99C080EB-AADC-4C6A-B8EE-9353D8F77189</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>a-Shell config</string>
+							</dict>
+							<key>{101, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>0ADC78AF-A771-430F-A938-7CC216EA091A</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>Revisión config</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
 				<key>UUID</key>
 				<string>E21B1151-00D7-4E8C-8103-7BD8F5777C6A</string>
 			</dict>
@@ -8692,7 +8965,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 						<key>OutputName</key>
-						<string>Idioma elegido</string>
+						<string>Config nueva</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -8700,7 +8973,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>WFAskWhereToSave</key>
 				<false/>
 				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/idioma.txt</string>
+				<string>ReShortcutUnsign/config.txt</string>
 				<key>WFSaveFileOverwrite</key>
 				<true/>
 				<key>UUID</key>
@@ -8713,84 +8986,28 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>WFAlertActionTitle</key>
-				<string>✅ Idioma guardado</string>
-				<key>WFAlertActionMessage</key>
-				<string>🇪🇸 Español</string>
-				<key>WFAlertActionCancelButtonShown</key>
-				<false/>
-				<key>UUID</key>
-				<string>6E6ED7BF-FFAC-4DD7-8562-995C3DD7DF58</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.choosefrommenu</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>E7042DB6-518C-48F8-91E5-74E138D4DEC1</string>
-				<key>WFControlFlowMode</key>
-				<integer>1</integer>
-				<key>WFMenuItemTitle</key>
-				<string>🇬🇧 English</string>
-				<key>UUID</key>
-				<string>D7584FF4-D8B7-4CC6-92C7-8EDFD458B5D3</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.alert</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFAlertActionCancelButtonShown</key>
-				<false/>
-				<key>WFAlertActionTitle</key>
-				<string>🌐 Internet required</string>
-				<key>WFAlertActionMessage</key>
-				<string>English is downloaded the first time you use it, so you need an internet connection. If the download fails, you will be asked again.</string>
-				<key>UUID</key>
-				<string>A61F123D-CB3B-49BE-8D40-99CCF02D560F</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.url</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>URL del pack</string>
-				<key>WFURLActionURL</key>
 				<dict>
 					<key>Value</key>
 					<dict>
 						<key>string</key>
-						<string>https://raw.githubusercontent.com/ElDelDLpy/ReShortcut-Unsign/￼/shortcut/lang/en.json</string>
+						<string>🌐 ￼</string>
 						<key>attachmentsByRange</key>
 						<dict>
-							<key>{62, 1}</key>
+							<key>{3, 1}</key>
 							<dict>
+								<key>OutputUUID</key>
+								<string>AA5EAC24-39A9-4CB3-BC4B-5DCE992568FE</string>
 								<key>Type</key>
-								<string>Variable</string>
-								<key>VariableName</key>
-								<string>Rama</string>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>cfg_language</string>
 							</dict>
 						</dict>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenString</string>
 				</dict>
-				<key>UUID</key>
-				<string>2C9C0B15-FD2E-4C6A-AABA-C2E229356ED3</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.downloadurl</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Pack descargado</string>
-				<key>WFURL</key>
+				<key>WFAlertActionMessage</key>
 				<dict>
 					<key>Value</key>
 					<dict>
@@ -8801,270 +9018,21 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 							<key>{0, 1}</key>
 							<dict>
 								<key>OutputUUID</key>
-								<string>2C9C0B15-FD2E-4C6A-AABA-C2E229356ED3</string>
+								<string>103DA4D4-B53F-4CBD-A704-1A6C92F0CA7C</string>
 								<key>Type</key>
 								<string>ActionOutput</string>
 								<key>OutputName</key>
-								<string>URL del pack</string>
+								<string>alert_cfg_language_message</string>
 							</dict>
 						</dict>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenString</string>
 				</dict>
-				<key>WFHTTPMethod</key>
-				<string>GET</string>
-				<key>UUID</key>
-				<string>76443683-1AFF-4367-9F50-B445BDCB7D22</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.detect.dictionary</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Pack revisado</string>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>76443683-1AFF-4367-9F50-B445BDCB7D22</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Pack descargado</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>UUID</key>
-				<string>06066941-34FC-402E-90AE-48977A3877CB</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.getvalueforkey</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Prueba del pack</string>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>06066941-34FC-402E-90AE-48977A3877CB</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Pack revisado</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFGetDictionaryValueType</key>
-				<string>Value</string>
-				<key>WFDictionaryKey</key>
-				<string>menu_output_title</string>
-				<key>UUID</key>
-				<string>3B12779A-691E-4222-B1F3-B5A057221387</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>3047AFBC-4B21-4486-8C36-93590171F15C</string>
-				<key>WFControlFlowMode</key>
-				<integer>0</integer>
-				<key>WFCondition</key>
-				<integer>101</integer>
-				<key>WFInput</key>
-				<dict>
-					<key>Type</key>
-					<string>Variable</string>
-					<key>Variable</key>
-					<dict>
-						<key>Value</key>
-						<dict>
-							<key>OutputUUID</key>
-							<string>3B12779A-691E-4222-B1F3-B5A057221387</string>
-							<key>Type</key>
-							<string>ActionOutput</string>
-							<key>OutputName</key>
-							<string>Prueba del pack</string>
-						</dict>
-						<key>WFSerializationType</key>
-						<string>WFTextTokenAttachment</string>
-					</dict>
-				</dict>
-				<key>UUID</key>
-				<string>0750806C-7CB8-458A-929C-ACB4D5CA5FA9</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.alert</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFAlertActionTitle</key>
-				<string>❌ Error</string>
-				<key>WFAlertActionMessage</key>
-				<string>No pude descargar el idioma. / Could not download the language.</string>
 				<key>WFAlertActionCancelButtonShown</key>
 				<false/>
 				<key>UUID</key>
-				<string>CBA25A24-8813-48FB-B000-F022F7A0092D</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.exit</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>D036E6BB-9FC6-4B90-B11D-AC84AE18BED1</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>3047AFBC-4B21-4486-8C36-93590171F15C</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-				<key>UUID</key>
-				<string>019C3D37-0C9A-45C8-9E3C-B47CBA47104E</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.detect.text</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Pack descargado texto</string>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>76443683-1AFF-4367-9F50-B445BDCB7D22</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Pack descargado</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>UUID</key>
-				<string>70DAD853-6ADF-430C-AAFE-77F802970FF6</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.save</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>70DAD853-6ADF-430C-AAFE-77F802970FF6</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Pack descargado texto</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFAskWhereToSave</key>
-				<false/>
-				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/lang/en.txt</string>
-				<key>WFSaveFileOverwrite</key>
-				<true/>
-				<key>UUID</key>
-				<string>2B951617-C6B3-468F-A4A7-B736B0B2078A</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Idioma elegido</string>
-				<key>WFTextActionText</key>
-				<string>en</string>
-				<key>UUID</key>
-				<string>D8DEBD62-E131-4B50-83A8-E5C212982703</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.save</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>D8DEBD62-E131-4B50-83A8-E5C212982703</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Idioma elegido</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFAskWhereToSave</key>
-				<false/>
-				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/idioma.txt</string>
-				<key>WFSaveFileOverwrite</key>
-				<true/>
-				<key>UUID</key>
-				<string>8CDB1BDF-3A7C-4B5F-89A7-9180C1A2423E</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.alert</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFAlertActionTitle</key>
-				<string>✅ Language saved</string>
-				<key>WFAlertActionMessage</key>
-				<string>🇬🇧 English</string>
-				<key>WFAlertActionCancelButtonShown</key>
-				<false/>
-				<key>UUID</key>
-				<string>116DDFFD-9E6D-4FDA-A0B9-23AB8FCB416A</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.choosefrommenu</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>E7042DB6-518C-48F8-91E5-74E138D4DEC1</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-				<key>UUID</key>
-				<string>FEF3291D-D056-4A2F-A746-7243317B57F2</string>
+				<string>6E6ED7BF-FFAC-4DD7-8562-995C3DD7DF58</string>
 			</dict>
 		</dict>
 		<dict>
@@ -9114,9 +9082,64 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>CustomOutputName</key>
-				<string>Marca pendiente</string>
+				<string>Config nueva</string>
 				<key>WFTextActionText</key>
-				<string>pendiente</string>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>{"version":"￼","idioma":"￼","frecuencia":"￼","aviso":"￼","rama":"￼","ashell":"￼","revision":"pendiente"}</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{12, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Version</string>
+							</dict>
+							<key>{25, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Idioma</string>
+							</dict>
+							<key>{42, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Frecuencia</string>
+							</dict>
+							<key>{54, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Aviso</string>
+							</dict>
+							<key>{65, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Rama</string>
+							</dict>
+							<key>{78, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>99C080EB-AADC-4C6A-B8EE-9353D8F77189</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>a-Shell config</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
 				<key>UUID</key>
 				<string>24258F34-EEDC-4F86-AF7F-984B7755FF71</string>
 			</dict>
@@ -9135,7 +9158,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 						<key>OutputName</key>
-						<string>Marca pendiente</string>
+						<string>Config nueva</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -9143,7 +9166,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>WFAskWhereToSave</key>
 				<false/>
 				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/ultima_revision.txt</string>
+				<string>ReShortcutUnsign/config.txt</string>
 				<key>WFSaveFileOverwrite</key>
 				<true/>
 				<key>UUID</key>
@@ -9298,9 +9321,43 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>WFTextActionText</key>
-				<string>semanal</string>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>{"version":"￼","idioma":"￼","frecuencia":"semanal","aviso":"si","rama":"main","ashell":"pendiente","revision":"￼"}</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{12, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Version</string>
+							</dict>
+							<key>{25, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Idioma</string>
+							</dict>
+							<key>{111, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>0ADC78AF-A771-430F-A938-7CC216EA091A</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>Revisión config</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
 				<key>CustomOutputName</key>
-				<string>Frecuencia restablecida</string>
+				<string>Config nueva</string>
 				<key>UUID</key>
 				<string>248959E1-E0AA-47E3-8FC0-F4163504C377</string>
 			</dict>
@@ -9319,7 +9376,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 						<key>OutputName</key>
-						<string>Frecuencia restablecida</string>
+						<string>Config nueva</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -9327,137 +9384,11 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>WFAskWhereToSave</key>
 				<false/>
 				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/frecuencia.txt</string>
+				<string>ReShortcutUnsign/config.txt</string>
 				<key>WFSaveFileOverwrite</key>
 				<true/>
 				<key>UUID</key>
 				<string>ADF43440-8CAE-4FA6-A7CC-7FBC7AC43DF3</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFTextActionText</key>
-				<string>si</string>
-				<key>CustomOutputName</key>
-				<string>Aviso restablecido</string>
-				<key>UUID</key>
-				<string>EB84BBA5-7322-4A56-902B-92B05996276F</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.save</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>EB84BBA5-7322-4A56-902B-92B05996276F</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Aviso restablecido</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFAskWhereToSave</key>
-				<false/>
-				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/aviso.txt</string>
-				<key>WFSaveFileOverwrite</key>
-				<true/>
-				<key>UUID</key>
-				<string>3197F028-12DD-4838-8CFA-0321F44E668A</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>Rama restablecida</string>
-				<key>WFTextActionText</key>
-				<string>main</string>
-				<key>UUID</key>
-				<string>DF88BA85-5568-4FDC-B854-98CC425D370C</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.save</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>DF88BA85-5568-4FDC-B854-98CC425D370C</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Rama restablecida</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFAskWhereToSave</key>
-				<false/>
-				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/rama.txt</string>
-				<key>WFSaveFileOverwrite</key>
-				<true/>
-				<key>UUID</key>
-				<string>28D7F40B-C815-45F1-B08A-36D5736657FC</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFTextActionText</key>
-				<string>pendiente</string>
-				<key>CustomOutputName</key>
-				<string>a-Shell restablecido</string>
-				<key>UUID</key>
-				<string>B65A0C49-516A-47D0-A295-4FE71A407FD3</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.save</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>B65A0C49-516A-47D0-A295-4FE71A407FD3</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>a-Shell restablecido</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFAskWhereToSave</key>
-				<false/>
-				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/ashell.txt</string>
-				<key>WFSaveFileOverwrite</key>
-				<true/>
-				<key>UUID</key>
-				<string>0A484B76-C46E-486D-9F48-6670B47137C4</string>
 			</dict>
 		</dict>
 		<dict>
@@ -11358,17 +11289,17 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 							<key>Value</key>
 							<dict>
 								<key>string</key>
-								<string>📦 ￼</string>
+								<string>📄 ￼</string>
 								<key>attachmentsByRange</key>
 								<dict>
 									<key>{3, 1}</key>
 									<dict>
 										<key>OutputUUID</key>
-										<string>FD7946A2-360A-47E1-9D36-2694B438DBF9</string>
+										<string>D7D12AA2-2B6D-4E78-AB0D-D57034002F65</string>
 										<key>Type</key>
 										<string>ActionOutput</string>
 										<key>OutputName</key>
-										<string>Opción todos</string>
+										<string>Opción plist</string>
 									</dict>
 								</dict>
 							</dict>
@@ -11384,17 +11315,17 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 							<key>Value</key>
 							<dict>
 								<key>string</key>
-								<string>📄 ￼</string>
+								<string>📦 ￼</string>
 								<key>attachmentsByRange</key>
 								<dict>
 									<key>{3, 1}</key>
 									<dict>
 										<key>OutputUUID</key>
-										<string>D7D12AA2-2B6D-4E78-AB0D-D57034002F65</string>
+										<string>FD7946A2-360A-47E1-9D36-2694B438DBF9</string>
 										<key>Type</key>
 										<string>ActionOutput</string>
 										<key>OutputName</key>
-										<string>Opción plist</string>
+										<string>Opción todos</string>
 									</dict>
 								</dict>
 							</dict>
@@ -11554,76 +11485,6 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 			<dict>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
-				<key>UUID</key>
-				<string>28941A4D-5A1D-4381-8F51-8A3C97A91136</string>
-				<key>GroupingIdentifier</key>
-				<string>9BEA01EE-5069-4D9C-87F4-F0D652A4D828</string>
-				<key>WFMenuItemTitle</key>
-				<string>Opción todos</string>
-				<key>WFMenuItemAttributedTitle</key>
-				<dict>
-					<key>string</key>
-					<string>📦 ￼</string>
-					<key>attachmentsByRange</key>
-					<dict>
-						<key>{3, 1}</key>
-						<dict>
-							<key>OutputUUID</key>
-							<string>FD7946A2-360A-47E1-9D36-2694B438DBF9</string>
-							<key>Type</key>
-							<string>ActionOutput</string>
-							<key>OutputName</key>
-							<string>Opción todos</string>
-						</dict>
-					</dict>
-				</dict>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>4635D8AF-8474-49E1-AFBC-41921C1FE2D0</string>
-				<key>CustomOutputName</key>
-				<string>Salida valor</string>
-				<key>WFTextActionText</key>
-				<string>todos</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>4635D8AF-8474-49E1-AFBC-41921C1FE2D0</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Salida valor</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFVariableName</key>
-				<string>Salida</string>
-				<key>UUID</key>
-				<string>34B2720F-AC8A-4DFD-A2DE-26C7495B2BA8</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.choosefrommenu</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFControlFlowMode</key>
-				<integer>1</integer>
 				<key>GroupingIdentifier</key>
 				<string>9BEA01EE-5069-4D9C-87F4-F0D652A4D828</string>
 				<key>WFMenuItemTitle</key>
@@ -11685,6 +11546,76 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<string>Salida</string>
 				<key>UUID</key>
 				<string>0DAD02EE-57D3-41F5-A608-2669EBF74F5A</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.choosefrommenu</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFControlFlowMode</key>
+				<integer>1</integer>
+				<key>UUID</key>
+				<string>28941A4D-5A1D-4381-8F51-8A3C97A91136</string>
+				<key>GroupingIdentifier</key>
+				<string>9BEA01EE-5069-4D9C-87F4-F0D652A4D828</string>
+				<key>WFMenuItemTitle</key>
+				<string>Opción todos</string>
+				<key>WFMenuItemAttributedTitle</key>
+				<dict>
+					<key>string</key>
+					<string>📦 ￼</string>
+					<key>attachmentsByRange</key>
+					<dict>
+						<key>{3, 1}</key>
+						<dict>
+							<key>OutputUUID</key>
+							<string>FD7946A2-360A-47E1-9D36-2694B438DBF9</string>
+							<key>Type</key>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Opción todos</string>
+						</dict>
+					</dict>
+				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>UUID</key>
+				<string>4635D8AF-8474-49E1-AFBC-41921C1FE2D0</string>
+				<key>CustomOutputName</key>
+				<string>Salida valor</string>
+				<key>WFTextActionText</key>
+				<string>todos</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.setvariable</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputUUID</key>
+						<string>4635D8AF-8474-49E1-AFBC-41921C1FE2D0</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Salida valor</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFVariableName</key>
+				<string>Salida</string>
+				<key>UUID</key>
+				<string>34B2720F-AC8A-4DFD-A2DE-26C7495B2BA8</string>
 			</dict>
 		</dict>
 		<dict>
@@ -12331,48 +12262,6 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.documentpicker.open</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>a-Shell guardado</string>
-				<key>WFShowFilePicker</key>
-				<false/>
-				<key>WFGetFilePath</key>
-				<string>ReShortcutUnsign/ashell.txt</string>
-				<key>WFFileErrorIfNotFound</key>
-				<false/>
-				<key>UUID</key>
-				<string>3905D547-F446-47A3-AD85-3EEFD36088D7</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.detect.text</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>a-Shell marca</string>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>3905D547-F446-47A3-AD85-3EEFD36088D7</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>a-Shell guardado</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>UUID</key>
-				<string>45C1FD7F-AAD2-4842-A96F-37365FC7B0AC</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
 			<string>is.workflow.actions.conditional</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
@@ -12385,11 +12274,11 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<key>Value</key>
 						<dict>
 							<key>OutputUUID</key>
-							<string>45C1FD7F-AAD2-4842-A96F-37365FC7B0AC</string>
+							<string>EB2E5906-CB76-49B1-B9FB-28208A3D6625</string>
 							<key>Type</key>
 							<string>ActionOutput</string>
 							<key>OutputName</key>
-							<string>a-Shell marca</string>
+							<string>a-Shell config texto</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -12670,9 +12559,64 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>CustomOutputName</key>
-				<string>a-Shell marca ok</string>
+				<string>Config nueva</string>
 				<key>WFTextActionText</key>
-				<string>ok</string>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>{"version":"￼","idioma":"￼","frecuencia":"￼","aviso":"￼","rama":"￼","ashell":"ok","revision":"￼"}</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{12, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Version</string>
+							</dict>
+							<key>{25, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Idioma</string>
+							</dict>
+							<key>{42, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Frecuencia</string>
+							</dict>
+							<key>{54, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Aviso</string>
+							</dict>
+							<key>{65, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Rama</string>
+							</dict>
+							<key>{94, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>0ADC78AF-A771-430F-A938-7CC216EA091A</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>Revisión config</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
 				<key>UUID</key>
 				<string>884FCF8C-AF91-412C-8B9F-6614CA7E3B6E</string>
 			</dict>
@@ -12691,7 +12635,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 						<key>OutputName</key>
-						<string>a-Shell marca ok</string>
+						<string>Config nueva</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -12699,7 +12643,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>WFAskWhereToSave</key>
 				<false/>
 				<key>WFFileDestinationPath</key>
-				<string>ReShortcutUnsign/ashell.txt</string>
+				<string>ReShortcutUnsign/config.txt</string>
 				<key>WFSaveFileOverwrite</key>
 				<true/>
 				<key>UUID</key>
@@ -12801,7 +12745,7 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<key>CustomOutputName</key>
 				<string>App Store a-Shell</string>
 				<key>WFURLActionURL</key>
-				<string>https://apps.apple.com/app/id1473805438</string>
+				<string>https://apps.apple.com/app/id1543537943</string>
 				<key>UUID</key>
 				<string>173ED03C-5DF8-42FA-AE1C-DFDA6E166D91</string>
 			</dict>
@@ -13404,6 +13348,122 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.getvalueforkey</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>CustomOutputName</key>
+				<string>alert_done_title</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>Variable</string>
+						<key>VariableName</key>
+						<string>Textos</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFGetDictionaryValueType</key>
+				<string>Value</string>
+				<key>WFDictionaryKey</key>
+				<string>alert_done_title</string>
+				<key>UUID</key>
+				<string>860FA3C2-D78F-4885-8EF1-BE6BB573AC60</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.getvalueforkey</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>CustomOutputName</key>
+				<string>alert_done_ashell</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>Variable</string>
+						<key>VariableName</key>
+						<string>Textos</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFGetDictionaryValueType</key>
+				<string>Value</string>
+				<key>WFDictionaryKey</key>
+				<string>alert_done_ashell</string>
+				<key>UUID</key>
+				<string>490E90F0-CDF5-4D2A-AC3F-037640AF287A</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.alert</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFAlertActionCancelButtonShown</key>
+				<false/>
+				<key>WFAlertActionTitle</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>✅ ￼</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{2, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>860FA3C2-D78F-4885-8EF1-BE6BB573AC60</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>alert_done_title</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>WFAlertActionMessage</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>￼ ￼</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>490E90F0-CDF5-4D2A-AC3F-037640AF287A</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>alert_done_ashell</string>
+							</dict>
+							<key>{2, 1}</key>
+							<dict>
+								<key>VariableName</key>
+								<string>Acciones</string>
+								<key>Type</key>
+								<string>Variable</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>E92BF28D-FF68-4618-9DDB-DACB5A0EB369</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
 			<string>is.workflow.actions.conditional</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
@@ -13436,6 +13496,115 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<string>SinFirma</string>
 				<key>UUID</key>
 				<string>702C6350-1D32-429C-89BE-739E467D4A70</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.getvalueforkey</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>CustomOutputName</key>
+				<string>alert_done_title</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>Variable</string>
+						<key>VariableName</key>
+						<string>Textos</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFGetDictionaryValueType</key>
+				<string>Value</string>
+				<key>WFDictionaryKey</key>
+				<string>alert_done_title</string>
+				<key>UUID</key>
+				<string>C5DA24B1-A7D6-48BA-AFE8-BA5031B315AE</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.getvalueforkey</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>CustomOutputName</key>
+				<string>alert_done_native</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>Variable</string>
+						<key>VariableName</key>
+						<string>Textos</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFGetDictionaryValueType</key>
+				<string>Value</string>
+				<key>WFDictionaryKey</key>
+				<string>alert_done_native</string>
+				<key>UUID</key>
+				<string>2A15EBB8-8427-497B-8C81-AB0A6E319EB8</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.alert</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFAlertActionCancelButtonShown</key>
+				<false/>
+				<key>WFAlertActionTitle</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>✅ ￼</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{2, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>C5DA24B1-A7D6-48BA-AFE8-BA5031B315AE</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>alert_done_title</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>WFAlertActionMessage</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>string</key>
+						<string>￼</string>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>OutputUUID</key>
+								<string>2A15EBB8-8427-497B-8C81-AB0A6E319EB8</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+								<key>OutputName</key>
+								<string>alert_done_native</string>
+							</dict>
+						</dict>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>9155886D-0069-489E-BF8D-69BBE84BBA30</string>
 			</dict>
 		</dict>
 		<dict>
@@ -13535,532 +13704,107 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
+			<string>is.workflow.actions.text.match</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
-				<key>UUID</key>
-				<string>CDA4B4AC-6912-4262-894B-1E7326BD9FA9</string>
 				<key>CustomOutputName</key>
-				<string>GenSC valor</string>
-				<key>WFTextActionText</key>
-				<string>no</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
+				<string>Genera .shortcut</string>
+				<key>WFMatchTextPattern</key>
+				<string>\A(?:shortcut|todos)\Z</string>
+				<key>WFMatchTextCaseSensitive</key>
+				<false/>
+				<key>text</key>
 				<dict>
 					<key>Value</key>
 					<dict>
-						<key>OutputUUID</key>
-						<string>CDA4B4AC-6912-4262-894B-1E7326BD9FA9</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>GenSC valor</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFVariableName</key>
-				<string>GenSC</string>
-				<key>UUID</key>
-				<string>3CF50163-4D44-4450-BEE2-96164FA2CE59</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>C5D94948-01C4-4E2C-8C93-258DA925D26C</string>
-				<key>CustomOutputName</key>
-				<string>GenJSON valor</string>
-				<key>WFTextActionText</key>
-				<string>no</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>C5D94948-01C4-4E2C-8C93-258DA925D26C</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>GenJSON valor</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFVariableName</key>
-				<string>GenJSON</string>
-				<key>UUID</key>
-				<string>1A3906F2-148D-4A81-96B5-4FA3F91FFE51</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>CBF5240F-71D8-4F42-B31D-6DBC0588D807</string>
-				<key>CustomOutputName</key>
-				<string>GenPlist valor</string>
-				<key>WFTextActionText</key>
-				<string>no</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>CBF5240F-71D8-4F42-B31D-6DBC0588D807</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>GenPlist valor</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFVariableName</key>
-				<string>GenPlist</string>
-				<key>UUID</key>
-				<string>D85E4462-2217-4721-B63C-2456958F9E28</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>0471311A-C8C7-46C0-8E95-9E064A798580</string>
-				<key>GroupingIdentifier</key>
-				<string>102866B0-FDCD-4B28-B2E0-B11EFB98BC49</string>
-				<key>WFControlFlowMode</key>
-				<integer>0</integer>
-				<key>WFInput</key>
-				<dict>
-					<key>Type</key>
-					<string>Variable</string>
-					<key>Variable</key>
-					<dict>
-						<key>Value</key>
+						<key>string</key>
+						<string>￼</string>
+						<key>attachmentsByRange</key>
 						<dict>
-							<key>VariableName</key>
-							<string>Salida</string>
-							<key>Type</key>
-							<string>Variable</string>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Salida</string>
+							</dict>
 						</dict>
-						<key>WFSerializationType</key>
-						<string>WFTextTokenAttachment</string>
 					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
 				</dict>
-				<key>WFCondition</key>
-				<integer>4</integer>
-				<key>WFConditionalActionString</key>
-				<string>shortcut</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
 				<key>UUID</key>
-				<string>AF072E32-DA7A-44C3-A140-A558EB4CF15B</string>
-				<key>CustomOutputName</key>
-				<string>GenSC valor</string>
-				<key>WFTextActionText</key>
-				<string>si</string>
+				<string>9043246F-1D5C-449C-B916-519A6C7F7C73</string>
 			</dict>
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
+			<string>is.workflow.actions.text.match</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
-				<key>WFInput</key>
+				<key>CustomOutputName</key>
+				<string>Genera JSON</string>
+				<key>WFMatchTextPattern</key>
+				<string>\A(?:json|todos)\Z</string>
+				<key>WFMatchTextCaseSensitive</key>
+				<false/>
+				<key>text</key>
 				<dict>
 					<key>Value</key>
 					<dict>
-						<key>OutputUUID</key>
-						<string>AF072E32-DA7A-44C3-A140-A558EB4CF15B</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>GenSC valor</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFVariableName</key>
-				<string>GenSC</string>
-				<key>UUID</key>
-				<string>046ABBC8-A222-46AB-9960-506399A58D63</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>0240F5E9-60AE-416F-985D-4E57A0BDA4FC</string>
-				<key>GroupingIdentifier</key>
-				<string>102866B0-FDCD-4B28-B2E0-B11EFB98BC49</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>A847F79B-44E8-47CB-83B0-7B3B03D6A652</string>
-				<key>GroupingIdentifier</key>
-				<string>4D20E2FD-0706-4F6D-876D-39CE55729D57</string>
-				<key>WFControlFlowMode</key>
-				<integer>0</integer>
-				<key>WFInput</key>
-				<dict>
-					<key>Type</key>
-					<string>Variable</string>
-					<key>Variable</key>
-					<dict>
-						<key>Value</key>
+						<key>string</key>
+						<string>￼</string>
+						<key>attachmentsByRange</key>
 						<dict>
-							<key>VariableName</key>
-							<string>Salida</string>
-							<key>Type</key>
-							<string>Variable</string>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Salida</string>
+							</dict>
 						</dict>
-						<key>WFSerializationType</key>
-						<string>WFTextTokenAttachment</string>
 					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
 				</dict>
-				<key>WFCondition</key>
-				<integer>4</integer>
-				<key>WFConditionalActionString</key>
-				<string>json</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
 				<key>UUID</key>
-				<string>D1224A21-E625-4000-9A65-9A84BF3703EF</string>
-				<key>CustomOutputName</key>
-				<string>GenJSON valor</string>
-				<key>WFTextActionText</key>
-				<string>si</string>
+				<string>AB31F21F-6DAC-4373-8F0E-D33FE7E79DF7</string>
 			</dict>
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
+			<string>is.workflow.actions.text.match</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
-				<key>WFInput</key>
+				<key>CustomOutputName</key>
+				<string>Genera plist</string>
+				<key>WFMatchTextPattern</key>
+				<string>\A(?:plist|todos)\Z</string>
+				<key>WFMatchTextCaseSensitive</key>
+				<false/>
+				<key>text</key>
 				<dict>
 					<key>Value</key>
 					<dict>
-						<key>OutputUUID</key>
-						<string>D1224A21-E625-4000-9A65-9A84BF3703EF</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>GenJSON valor</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFVariableName</key>
-				<string>GenJSON</string>
-				<key>UUID</key>
-				<string>8EC9CF46-3A89-4C26-9B4C-C7ABEA4BFAA4</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>F0431063-5D15-4898-8122-68F1CFC55510</string>
-				<key>GroupingIdentifier</key>
-				<string>4D20E2FD-0706-4F6D-876D-39CE55729D57</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>CB020BED-AEA6-46F8-B700-4E88F383DE50</string>
-				<key>GroupingIdentifier</key>
-				<string>BD9E5CAF-117D-4760-81B0-238BFFB6D9A9</string>
-				<key>WFControlFlowMode</key>
-				<integer>0</integer>
-				<key>WFInput</key>
-				<dict>
-					<key>Type</key>
-					<string>Variable</string>
-					<key>Variable</key>
-					<dict>
-						<key>Value</key>
+						<key>string</key>
+						<string>￼</string>
+						<key>attachmentsByRange</key>
 						<dict>
-							<key>VariableName</key>
-							<string>Salida</string>
-							<key>Type</key>
-							<string>Variable</string>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Salida</string>
+							</dict>
 						</dict>
-						<key>WFSerializationType</key>
-						<string>WFTextTokenAttachment</string>
-					</dict>
-				</dict>
-				<key>WFCondition</key>
-				<integer>4</integer>
-				<key>WFConditionalActionString</key>
-				<string>plist</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>718696CE-83D6-48BF-B3A7-84AADABC4345</string>
-				<key>CustomOutputName</key>
-				<string>GenPlist valor</string>
-				<key>WFTextActionText</key>
-				<string>si</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>718696CE-83D6-48BF-B3A7-84AADABC4345</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>GenPlist valor</string>
 					</dict>
 					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
+					<string>WFTextTokenString</string>
 				</dict>
-				<key>WFVariableName</key>
-				<string>GenPlist</string>
 				<key>UUID</key>
-				<string>BC8C124D-C54C-4284-B317-25CAD084F8A7</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>AD449D45-4BB7-4F17-8E45-C2163548C20C</string>
-				<key>GroupingIdentifier</key>
-				<string>BD9E5CAF-117D-4760-81B0-238BFFB6D9A9</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>94F3A88A-3052-4FE8-9D88-B9AD7FC63775</string>
-				<key>GroupingIdentifier</key>
-				<string>2F40AFEC-DDA6-4843-BD11-4D85E7775688</string>
-				<key>WFControlFlowMode</key>
-				<integer>0</integer>
-				<key>WFInput</key>
-				<dict>
-					<key>Type</key>
-					<string>Variable</string>
-					<key>Variable</key>
-					<dict>
-						<key>Value</key>
-						<dict>
-							<key>VariableName</key>
-							<string>Salida</string>
-							<key>Type</key>
-							<string>Variable</string>
-						</dict>
-						<key>WFSerializationType</key>
-						<string>WFTextTokenAttachment</string>
-					</dict>
-				</dict>
-				<key>WFCondition</key>
-				<integer>4</integer>
-				<key>WFConditionalActionString</key>
-				<string>todos</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>71CE3366-42DB-4800-976E-878D4713E924</string>
-				<key>CustomOutputName</key>
-				<string>GenSC valor</string>
-				<key>WFTextActionText</key>
-				<string>si</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>71CE3366-42DB-4800-976E-878D4713E924</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>GenSC valor</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFVariableName</key>
-				<string>GenSC</string>
-				<key>UUID</key>
-				<string>4653BA08-D204-4602-B634-9302BD0D1B85</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>11CF7612-908A-48D6-A424-25D373E184A4</string>
-				<key>CustomOutputName</key>
-				<string>GenJSON valor</string>
-				<key>WFTextActionText</key>
-				<string>si</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>11CF7612-908A-48D6-A424-25D373E184A4</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>GenJSON valor</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFVariableName</key>
-				<string>GenJSON</string>
-				<key>UUID</key>
-				<string>6C0DC08C-BC08-4324-882E-38AE5F3DC95A</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>9DEF8F11-5264-4214-9298-CB1CD8E7B992</string>
-				<key>CustomOutputName</key>
-				<string>GenPlist valor</string>
-				<key>WFTextActionText</key>
-				<string>si</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputUUID</key>
-						<string>9DEF8F11-5264-4214-9298-CB1CD8E7B992</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>GenPlist valor</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFVariableName</key>
-				<string>GenPlist</string>
-				<key>UUID</key>
-				<string>168F0951-6D39-4FDB-BB89-8D3454E41EB4</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>65F96D23-A859-47EA-8180-0CE69D528E48</string>
-				<key>GroupingIdentifier</key>
-				<string>2F40AFEC-DDA6-4843-BD11-4D85E7775688</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
+				<string>E46595D6-6101-4AA7-8BAE-71EEDE6B3D3B</string>
 			</dict>
 		</dict>
 		<dict>
@@ -14082,19 +13826,19 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 					<dict>
 						<key>Value</key>
 						<dict>
-							<key>VariableName</key>
-							<string>GenSC</string>
+							<key>OutputUUID</key>
+							<string>9043246F-1D5C-449C-B916-519A6C7F7C73</string>
 							<key>Type</key>
-							<string>Variable</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Genera .shortcut</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
 					</dict>
 				</dict>
 				<key>WFCondition</key>
-				<integer>4</integer>
-				<key>WFConditionalActionString</key>
-				<string>si</string>
+				<integer>100</integer>
 			</dict>
 		</dict>
 		<dict>
@@ -14203,19 +13947,19 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 					<dict>
 						<key>Value</key>
 						<dict>
-							<key>VariableName</key>
-							<string>GenJSON</string>
+							<key>OutputUUID</key>
+							<string>AB31F21F-6DAC-4373-8F0E-D33FE7E79DF7</string>
 							<key>Type</key>
-							<string>Variable</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Genera JSON</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
 					</dict>
 				</dict>
 				<key>WFCondition</key>
-				<integer>4</integer>
-				<key>WFConditionalActionString</key>
-				<string>si</string>
+				<integer>100</integer>
 			</dict>
 		</dict>
 		<dict>
@@ -14357,19 +14101,19 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 					<dict>
 						<key>Value</key>
 						<dict>
-							<key>VariableName</key>
-							<string>GenPlist</string>
+							<key>OutputUUID</key>
+							<string>E46595D6-6101-4AA7-8BAE-71EEDE6B3D3B</string>
 							<key>Type</key>
-							<string>Variable</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Genera plist</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
 					</dict>
 				</dict>
 				<key>WFCondition</key>
-				<integer>4</integer>
-				<key>WFConditionalActionString</key>
-				<string>si</string>
+				<integer>100</integer>
 			</dict>
 		</dict>
 		<dict>
@@ -14918,291 +14662,6 @@ Para reimportar el resultado en iOS hay que firmarlo.</string>
 				<string>24A242D1-7093-48FE-AC59-0C205BE5A41E</string>
 				<key>GroupingIdentifier</key>
 				<string>5E8D39C4-F2A5-4B55-8955-109FC785AF3C</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Type</key>
-					<string>Variable</string>
-					<key>Variable</key>
-					<dict>
-						<key>Value</key>
-						<dict>
-							<key>VariableName</key>
-							<string>Ruta</string>
-							<key>Type</key>
-							<string>Variable</string>
-						</dict>
-						<key>WFSerializationType</key>
-						<string>WFTextTokenAttachment</string>
-					</dict>
-				</dict>
-				<key>WFControlFlowMode</key>
-				<integer>0</integer>
-				<key>WFConditionalActionString</key>
-				<string>ashell</string>
-				<key>UUID</key>
-				<string>12A05708-1E3C-48AA-B25C-D315E51269E6</string>
-				<key>GroupingIdentifier</key>
-				<string>50F70676-0947-40B0-AC44-185422721650</string>
-				<key>WFCondition</key>
-				<integer>4</integer>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.getvalueforkey</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>alert_done_title</string>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>Type</key>
-						<string>Variable</string>
-						<key>VariableName</key>
-						<string>Textos</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFGetDictionaryValueType</key>
-				<string>Value</string>
-				<key>WFDictionaryKey</key>
-				<string>alert_done_title</string>
-				<key>UUID</key>
-				<string>860FA3C2-D78F-4885-8EF1-BE6BB573AC60</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.getvalueforkey</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>alert_done_ashell</string>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>Type</key>
-						<string>Variable</string>
-						<key>VariableName</key>
-						<string>Textos</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFGetDictionaryValueType</key>
-				<string>Value</string>
-				<key>WFDictionaryKey</key>
-				<string>alert_done_ashell</string>
-				<key>UUID</key>
-				<string>490E90F0-CDF5-4D2A-AC3F-037640AF287A</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.alert</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFAlertActionCancelButtonShown</key>
-				<false/>
-				<key>WFAlertActionTitle</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>string</key>
-						<string>✅ ￼</string>
-						<key>attachmentsByRange</key>
-						<dict>
-							<key>{2, 1}</key>
-							<dict>
-								<key>OutputUUID</key>
-								<string>860FA3C2-D78F-4885-8EF1-BE6BB573AC60</string>
-								<key>Type</key>
-								<string>ActionOutput</string>
-								<key>OutputName</key>
-								<string>alert_done_title</string>
-							</dict>
-						</dict>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenString</string>
-				</dict>
-				<key>WFAlertActionMessage</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>string</key>
-						<string>￼ ￼</string>
-						<key>attachmentsByRange</key>
-						<dict>
-							<key>{0, 1}</key>
-							<dict>
-								<key>OutputUUID</key>
-								<string>490E90F0-CDF5-4D2A-AC3F-037640AF287A</string>
-								<key>Type</key>
-								<string>ActionOutput</string>
-								<key>OutputName</key>
-								<string>alert_done_ashell</string>
-							</dict>
-							<key>{2, 1}</key>
-							<dict>
-								<key>VariableName</key>
-								<string>Acciones</string>
-								<key>Type</key>
-								<string>Variable</string>
-							</dict>
-						</dict>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenString</string>
-				</dict>
-				<key>UUID</key>
-				<string>E92BF28D-FF68-4618-9DDB-DACB5A0EB369</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>1B8C2335-E20B-4287-8D4F-92CB0796AEB7</string>
-				<key>GroupingIdentifier</key>
-				<string>50F70676-0947-40B0-AC44-185422721650</string>
-				<key>WFControlFlowMode</key>
-				<integer>1</integer>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.getvalueforkey</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>alert_done_title</string>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>Type</key>
-						<string>Variable</string>
-						<key>VariableName</key>
-						<string>Textos</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFGetDictionaryValueType</key>
-				<string>Value</string>
-				<key>WFDictionaryKey</key>
-				<string>alert_done_title</string>
-				<key>UUID</key>
-				<string>C5DA24B1-A7D6-48BA-AFE8-BA5031B315AE</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.getvalueforkey</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>CustomOutputName</key>
-				<string>alert_done_native</string>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>Type</key>
-						<string>Variable</string>
-						<key>VariableName</key>
-						<string>Textos</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFGetDictionaryValueType</key>
-				<string>Value</string>
-				<key>WFDictionaryKey</key>
-				<string>alert_done_native</string>
-				<key>UUID</key>
-				<string>2A15EBB8-8427-497B-8C81-AB0A6E319EB8</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.alert</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFAlertActionCancelButtonShown</key>
-				<false/>
-				<key>WFAlertActionTitle</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>string</key>
-						<string>✅ ￼</string>
-						<key>attachmentsByRange</key>
-						<dict>
-							<key>{2, 1}</key>
-							<dict>
-								<key>OutputUUID</key>
-								<string>C5DA24B1-A7D6-48BA-AFE8-BA5031B315AE</string>
-								<key>Type</key>
-								<string>ActionOutput</string>
-								<key>OutputName</key>
-								<string>alert_done_title</string>
-							</dict>
-						</dict>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenString</string>
-				</dict>
-				<key>WFAlertActionMessage</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>string</key>
-						<string>￼</string>
-						<key>attachmentsByRange</key>
-						<dict>
-							<key>{0, 1}</key>
-							<dict>
-								<key>OutputUUID</key>
-								<string>2A15EBB8-8427-497B-8C81-AB0A6E319EB8</string>
-								<key>Type</key>
-								<string>ActionOutput</string>
-								<key>OutputName</key>
-								<string>alert_done_native</string>
-							</dict>
-						</dict>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenString</string>
-				</dict>
-				<key>UUID</key>
-				<string>9155886D-0069-489E-BF8D-69BBE84BBA30</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>59E7308C-2A38-4957-884A-037C3838A25E</string>
-				<key>GroupingIdentifier</key>
-				<string>50F70676-0947-40B0-AC44-185422721650</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 			</dict>

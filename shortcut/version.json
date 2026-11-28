@@ -1,13 +1,8 @@
 {
-  "version": "0.1.4",
-  "build": 14,
+  "version": "0.1.10",
   "url": "https://raw.githubusercontent.com/ElDelDLpy/ReShortcut-Unsign/dev/shortcut/ReShortcut-Unsign.shortcut",
   "notes": {
-    "es": "El atajo ahora busca actualizaciones e idiomas en la carpeta shortcut/ del repositorio",
-    "en": "The shortcut now looks for updates and languages in the repository's shortcut/ folder"
-  },
-  "lang": {
-    "es": 5,
-    "en": 5
+    "es": "En el menú de salidas, «.shortcut (sin firmar)» va primero y «Todos los formatos» al final",
+    "en": "In the output menu, “.shortcut (unsigned)” comes first and “All formats” last"
   }
 }

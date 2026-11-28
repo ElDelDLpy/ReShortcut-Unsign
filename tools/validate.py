@@ -72,6 +72,21 @@ def main():
                 errors.append("la consulta de version.json debe ir dentro de «Si Buscar es si» (así Omitir no busca)")
         if p.get("CustomOutputName") == "Script base64":
             script = base64.b64decode(p["WFTextActionText"])
+    def tokens(o):
+        if isinstance(o, dict):
+            if "string" in o and "attachmentsByRange" in o:
+                yield o
+            for v in o.values():
+                yield from tokens(v)
+        elif isinstance(o, list):
+            for v in o:
+                yield from tokens(v)
+    for i, action in enumerate(wf["WFWorkflowActions"]):
+        for t in tokens(action["WFWorkflowActionParameters"]):
+            pos = [len(t["string"][:n].encode("utf-16-le")) // 2 for n, ch in enumerate(t["string"]) if ch == "\ufffc"]
+            got = sorted(int(k.strip("{}").split(",")[0]) for k in t["attachmentsByRange"])
+            if pos != got:
+                errors.append(f"acción {i}: las variables de un texto no coinciden con sus posiciones")
     if stack:
         errors.append("hay bloques sin cerrar")
     errors += [f"menú {g[:8]}: {n} opciones y {c} casos" for g, (n, c) in menus.items() if n != c]
@@ -83,6 +98,12 @@ def main():
         return pr["Value"]["string"] if isinstance(pr, dict) else (pr or "")
     def menu_items(p):
         return [it["WFValue"]["Value"]["string"] if isinstance(it, dict) else it for it in p.get("WFMenuItems", [])]
+    def item_names(p):
+        out = []
+        for it in p.get("WFMenuItems", []):
+            if isinstance(it, dict):
+                out += [a.get("OutputName") for a in it["WFValue"]["Value"]["attachmentsByRange"].values()]
+        return out
     main_menu = [p for p in menus_all if menu_text(p).startswith("\U0001f513 RSU v")]
     if len(main_menu) != 1:
         errors.append("no encontré el menú principal (el que empieza con «🔓 RSU v»)")
@@ -90,9 +111,9 @@ def main():
         prompt = main_menu[0]["WFMenuPrompt"]["Value"]
         if "Version" not in [a.get("VariableName") for a in prompt["attachmentsByRange"].values()]:
             errors.append("el menú principal debe decir «RSU v» y la variable Version")
-        if any("Idioma / Language" in t for t in menu_items(main_menu[0])):
+        if "cfg_language" in item_names(main_menu[0]):
             errors.append("Idioma / Language debe estar dentro de Configuración, no en el menú principal")
-    cfg_menus = [p for p in menus_all if any("Idioma / Language" in t for t in menu_items(p)) and p not in main_menu]
+    cfg_menus = [p for p in menus_all if "cfg_language" in item_names(p) and p not in main_menu]
     if len(cfg_menus) != 1 or "\U0001f33f" not in menu_text(cfg_menus[0]) + "".join(menu_items(cfg_menus[0])):
         errors.append("Configuración debe tener Idioma / Language y Rama")
     all_text = json.dumps(plistlib.loads((ROOT / "src" / "ReShortcut-Unsign.plist").read_bytes()), ensure_ascii=False, default=str)
@@ -104,19 +125,36 @@ def main():
     for bad in ("\U0001f41a", "cfg_ashell", "alert_native_title", "alert_ashell_title", "\"Canal\""):
         if bad in all_text:
             errors.append(f"sobra {bad!r} en el atajo (0.1.3 lo quita)")
-    aviso = [a["WFWorkflowActionParameters"].get("WFTextActionText") for a in wf["WFWorkflowActions"]
-             if a["WFWorkflowActionParameters"].get("CustomOutputName") == "Aviso por defecto"]
-    for nombre, esperado in (("Frecuencia por defecto", "semanal"), ("Rama por defecto", "main")):
-        vals = [a["WFWorkflowActionParameters"].get("WFTextActionText") for a in wf["WFWorkflowActions"]
-                if a["WFWorkflowActionParameters"].get("CustomOutputName") == nombre]
-        if vals != [esperado]:
-            errors.append(f"«{nombre}» debe ser {esperado}")
+    def render(tk):
+        v = tk["Value"]; s = v["string"]
+        for r, att in v["attachmentsByRange"].items():
+            s = s.replace("\ufffc", "X", 1)
+        return s
+    cfg_acts = [a for a in wf["WFWorkflowActions"] if a["WFWorkflowActionParameters"].get("CustomOutputName", "").startswith("Config ")
+                and isinstance(a["WFWorkflowActionParameters"].get("WFTextActionText"), dict)
+                and a["WFWorkflowActionParameters"]["WFTextActionText"]["Value"]["string"].startswith("{")]
+    clave = {"version", "idioma", "frecuencia", "aviso", "rama", "ashell", "revision"}
+    for a in cfg_acts:
+        try:
+            if set(json.loads(render(a["WFWorkflowActionParameters"]["WFTextActionText"]))) != clave:
+                errors.append("una plantilla de config.txt no tiene las 7 claves")
+        except ValueError:
+            errors.append("una plantilla de config.txt no es JSON válido")
+    ini = [a for a in cfg_acts if a["WFWorkflowActionParameters"]["CustomOutputName"] == "Config inicial"]
+    if len(ini) != 1:
+        errors.append("falta la plantilla «Config inicial» (valores por defecto)")
+    else:
+        t = ini[0]["WFWorkflowActionParameters"]["WFTextActionText"]["Value"]["string"]
+        for k, v in (("frecuencia", "semanal"), ("aviso", "si"), ("rama", "main"), ("idioma", "pendiente")):
+            if '"%s":"%s"' % (k, v) not in t:
+                errors.append("«Config inicial»: %s debe ser %s (el aviso previo va activado por defecto)" % (k, v))
     saves = [a["WFWorkflowActionParameters"].get("WFFileDestinationPath") for a in wf["WFWorkflowActions"]
              if a["WFWorkflowActionIdentifier"].endswith("documentpicker.save")]
-    if "ReShortcutUnsign/version.txt" not in saves:
-        errors.append("falta guardar ReShortcutUnsign/version.txt (detección de cambio de versión)")
-    if aviso != ["si"]:
-        errors.append("el aviso previo debe estar activado por defecto («Aviso por defecto» = si)")
+    if "ReShortcutUnsign/config.txt" not in saves:
+        errors.append("falta guardar ReShortcutUnsign/config.txt (configuración y cambio de versión)")
+    otros = {x for x in saves if isinstance(x, str) and x.startswith("ReShortcutUnsign/") and not x.endswith("config.txt") and "/lang/" not in x}
+    if otros:
+        errors.append("quedan archivos sueltos de configuración: %s" % sorted(otros))
     if script != (ROOT / "src" / "unsign.py").read_bytes():
         errors.append("el script incrustado no coincide con src/unsign.py (ejecuta build.py)")
     es = json.loads((ROOT / "shortcut" / "lang" / "es.json").read_text(encoding="utf-8"))
@@ -170,6 +208,38 @@ def main():
             and a["WFWorkflowActionParameters"].get("WFInput", {}).get("Value", {}).get("VariableName") == "Textos"
             and isinstance(a["WFWorkflowActionParameters"].get("WFDictionaryKey"), str)}
     errors += [f"el atajo usa la clave {k} y no está en es.json" for k in sorted(used - set(es))]
+    # 0.1.7: el atajo nuevo se abre en Atajos, no en «App predeterminada»
+    openin = [a["WFWorkflowActionParameters"] for a in wf["WFWorkflowActions"] if a["WFWorkflowActionIdentifier"].endswith(".openin")]
+    if len(openin) != 1 or openin[0].get("WFAppIdentifier") != "com.apple.shortcuts":
+        errors.append("«Abrir» el atajo descargado debe abrirse en Atajos (com.apple.shortcuts), no en la app predeterminada")
+    # 0.1.7: el menú de actualización dice de qué rama viene
+    upd = [p for p in menus_all if "menu_update_title" in json.dumps(p.get("WFMenuPrompt"))]
+    if len(upd) != 1 or "menu_update_branch" not in json.dumps(upd[0].get("WFMenuPrompt")) or "Rama etiqueta" not in json.dumps(upd[0].get("WFMenuPrompt")):
+        errors.append("el menú de actualización debe decir la rama (menu_update_branch + Rama etiqueta)")
+    # 0.1.7: ningún texto visible queda fijo en un idioma, salvo los del selector de idioma (aún no hay idioma elegido)
+    fijos = {"Idioma / Language", "Idioma guardado", "Español", "Internet required", "Language saved", "English",
+             "English is downloaded the first time you use it, so you need an internet connection. If the download fails, you will be asked again.",
+             "Error", "No pude descargar el idioma. / Could not download the language."}
+    def literal(v):
+        s = v["Value"]["string"] if isinstance(v, dict) and "Value" in v else v
+        return re.sub(r"[^\W\d_]*RSU v", "", s.replace("\ufffc", "")) if isinstance(s, str) else ""
+    for i, a in enumerate(wf["WFWorkflowActions"]):
+        p = a["WFWorkflowActionParameters"]
+        textos = [p.get(k) for k in ("WFMenuPrompt", "WFAlertActionTitle", "WFAlertActionMessage", "WFAskActionPrompt")]
+        if p.get("WFControlFlowMode") == 0:
+            textos += [it["WFValue"] if isinstance(it, dict) else it for it in p.get("WFMenuItems", [])]
+        for t in textos:
+            if t is None:
+                continue
+            letras = " ".join(re.findall(r"[A-Za-zÀ-ÿ]{2,}", literal(t)))
+            if letras and letras not in {" ".join(re.findall(r"[A-Za-zÀ-ÿ]{2,}", f)) for f in fijos} and letras != "RSU":
+                errors.append(f"acción {i}: texto fijo «{letras[:40]}»; debe ser una clave de shortcut/lang")
+    # 0.1.8: la cantidad de acciones se avisa en cuanto se sabe, antes de pedir el nombre y guardar
+    names_seq = [a["WFWorkflowActionParameters"].get("CustomOutputName") for a in wf["WFWorkflowActions"]]
+    alerts_done = [i for i, a in enumerate(wf["WFWorkflowActions"]) if a["WFWorkflowActionIdentifier"].endswith(".alert")
+                   and "alert_done_" in json.dumps(a["WFWorkflowActionParameters"].get("WFAlertActionMessage"))]
+    if len(alerts_done) != 2 or "Nombre archivo" not in names_seq or max(alerts_done) > names_seq.index("Nombre archivo"):
+        errors.append("los avisos alert_done_* deben salir antes de pedir el nombre del archivo (Nombre archivo)")
     if errors:
         raise SystemExit("\n".join(errors))
     print("OK")

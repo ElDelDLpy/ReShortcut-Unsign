@@ -1,5 +1,45 @@
 # Cambios
 
+## 0.1.10 (en pruebas)
+
+- **Menú de salidas:** el orden queda `.shortcut (sin firmar)`, JSON, plist y «Todos los formatos» al final (antes «Todos» iba antes de plist). La primera opción pasa de «Solo .shortcut sin firma» a «.shortcut (sin firmar)» (`menu_output_shortcut`; en inglés, `.shortcut (unsigned)`).
+
+## 0.1.9 (en pruebas)
+
+- **Enlace de a-Shell:** el aviso «a-Shell no está instalado» ahora abre **a-Shell mini** en la App Store (`id1543537943`) en lugar de a-Shell (`id1473805438`).
+
+## 0.1.8 (en pruebas)
+
+- **Cantidad de acciones antes de guardar:** el aviso «Atajo sin firmar listo» con «Acciones procesadas: N» sale en cuanto el script devuelve el resultado, antes de pedir el nombre y guardar (antes salía al final). El aviso del modo nativo (enlace de iCloud + solo .shortcut) también sale antes de pedir el nombre. Se quita el segundo «Si Ruta es ashell» que decidía cuál mostrar al final (−3 acciones).
+- **Idioma:** la opción de Configuración se llama solo 🌐 Idioma (🌐 Language en inglés). La primera vez ya se instala el idioma, así que ahí no hace falta el texto doble. Solo el selector de la primera ejecución sigue en ambos idiomas.
+- **Buscar actualizaciones = atajo + idiomas:** el aviso previo («Buscar actualizaciones»), 🔄 Buscar actualizaciones ahora y su aviso dicen que la revisión cubre el atajo y los idiomas del repositorio. Sobre cómo funciona: cada revisión consulta `version.json` y vuelve a descargar el idioma guardado desde la rama elegida (el español va incrustado, así que sus cambios llegan con una versión nueva del atajo).
+- Textos cambiados en `lang/`: `cfg_language`, `menu_check_title`, `menu_check_note`, `cfg_now`, `alert_cfg_now_message`.
+- **Acciones:** de 475 a 472.
+
+## 0.1.7 (en pruebas)
+
+- **Actualizar abre Atajos:** al instalar una actualización descargada de GitHub, «Abrir en» ya no usa «App predeterminada»: se abre directamente en la app Atajos (`com.apple.shortcuts`). Comprueba en el editor que la acción diga «Atajos»; si Atajos no acepta el parámetro importado, elígela una vez a mano.
+- **Rama en el menú de actualización:** el menú muestra una línea 🌿 `Rama:` con la rama de la que se descargó `version.json` (`main (estable)` o `dev (pruebas)`).
+- **Menos textos fijos:** 🌐 Idioma / Language de Configuración y su aviso («Vuelve a abrir el atajo…») pasan a `cfg_language` y `alert_cfg_language_message`. La rama en los menús de Configuración sale traducida (`cfg_branch_main` / `cfg_branch_dev`), no como `main` o `dev` a secas. Quedan fijos solo el selector de idioma y sus avisos, porque aún no hay idioma elegido.
+- Claves nuevas en `lang/`: `menu_update_branch`, `cfg_language`, `alert_cfg_language_message`. Hasta que la revisión baje el inglés nuevo, esos textos salen en español.
+- **Acciones:** de 471 a 475 (+4: etiqueta de rama y tres textos de idioma).
+- `tools/validate.py` comprueba que «Abrir en» use Atajos, que el menú de actualización diga la rama y que no queden textos fijos fuera del selector de idioma.
+
+## 0.1.6 (en pruebas)
+
+- **Menos acciones:** de 512 a 471.
+- **Idioma en Configuración:** 🌐 Idioma / Language ya no descarga ni guarda el idioma por su cuenta: deja `idioma` en `pendiente` y avisa de que lo elijas al reabrir el atajo, con el mismo bloque de la primera ejecución (antes había dos copias casi iguales). Si en ese momento falla la descarga del inglés, el idioma queda en `pendiente` y se vuelve a pedir.
+- **Salidas:** se quitan las banderas `GenSC`, `GenJSON` y `GenPlist` (tres variables con sus «Si»). Ahora tres coincidencias de texto sobre `Salida` (`shortcut|todos`, `json|todos`, `plist|todos`) deciden qué archivos se guardan.
+
+## 0.1.5 (en pruebas)
+
+- **Configuración en un solo archivo:** `ReShortcutUnsign/config.txt` (JSON de una línea con `version`, `idioma`, `frecuencia`, `aviso`, `rama`, `ashell` y `revision`) reemplaza a `version.txt`, `idioma.txt`, `frecuencia.txt`, `aviso.txt`, `rama.txt`, `ashell.txt` y `ultima_revision.txt`. Cada cambio guarda el archivo completo, así que ya no hace falta leer archivos por separado ni valores por defecto por clave.
+- **Cambio de versión:** se compara la `version` guardada en `config.txt` con la del atajo; si no coincide (o el archivo no existe, como al venir de la 0.1.4), se crea con los valores por defecto y se vuelve a pedir el idioma. Los archivos sueltos de la 0.1.4 ya no se usan y se pueden borrar.
+- **Menos acciones:** de 550 a 512. Restablecer (por cambio de versión o desde Configuración) pasa a texto + guardar; cambiar de rama, poner la frecuencia en manual y buscar ahora ya no guardan la marca de revisión por separado.
+- Los valores de frecuencia, aviso y a-Shell pasan por una acción de Texto antes de guardarse en su variable: si salen directo del diccionario, Atajos marca «Elige un valor para cada parámetro» en los «Si … es».
+- `version.json`: se quitan `build` y `lang`, que el atajo no leía. Quedan `version`, `url` y `notes`.
+- `tools/validate.py` revisa la plantilla de `config.txt` (siete claves, JSON válido, valores por defecto) y que no queden archivos sueltos de configuración.
+
 ## 0.1.4 (en pruebas)
 
 - **Todo el atajo en `shortcut/`:** `version.json` y `lang/` pasan a `shortcut/version.json` y `shortcut/lang/`, junto al `.shortcut` firmado. El atajo consulta `<rama>/shortcut/version.json` y `<rama>/shortcut/lang/<código>.json`. Los atajos 0.1.3 o anteriores buscaban en la raíz y ya no encontrarán `version.json`.
