@@ -1,13 +1,8 @@
 {
-  "version": "0.1.2",
-  "build": 12,
+  "version": "0.1.10",
   "url": "https://raw.githubusercontent.com/ElDelDLpy/ReShortcut-Unsign/main/shortcut/ReShortcut-Unsign.shortcut",
   "notes": {
-    "es": "Aviso antes de buscar actualización (Revisar ahora / Omitir); Configuración ampliada: frecuencia, aviso previo, buscar ahora, verificar a-Shell y restablecer; el menú principal muestra RSU y su versión",
-    "en": "Notice before checking for updates (Check now / Skip); expanded Settings: frequency, notice before checking, check now, verify a-Shell and reset; the main menu shows RSU and its version"
-  },
-  "lang": {
-    "es": 4,
-    "en": 4
+    "es": "En el menú de salidas, «.shortcut (sin firmar)» va primero y «Todos los formatos» al final",
+    "en": "In the output menu, “.shortcut (unsigned)” comes first and “All formats” last"
   }
 }
